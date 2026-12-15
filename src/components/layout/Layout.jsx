@@ -13,13 +13,22 @@ function RouteScroll() {
     // Same page, new anchor: glide there. New page: start at the top.
     const samePage = lastPath.current === pathname
     lastPath.current = pathname
-    // Wait a frame so lazy pages have laid out before measuring.
-    const id = requestAnimationFrame(() => {
+    // Lazy pages may not have rendered yet: look for the anchor for up to a second.
+    let id
+    let tries = 0
+    const go = () => {
       const target = hash && document.getElementById(hash.slice(1))
-      if (lenis) lenis.scrollTo(target || 0, { immediate: !(samePage && target), offset: target ? -72 : 0 })
-      else if (target) target.scrollIntoView()
+      if (hash && !target && tries++ < 60) {
+        id = requestAnimationFrame(go)
+        return
+      }
+      // Re-measure first: Lenis still holds the previous page's height.
+      lenis?.resize()
+      if (lenis) lenis.scrollTo(target || 0, { immediate: !(samePage && target), force: true })
+      else if (target) window.scrollTo(0, target.getBoundingClientRect().top + window.scrollY - 72)
       else window.scrollTo(0, 0)
-    })
+    }
+    id = requestAnimationFrame(go)
     return () => cancelAnimationFrame(id)
   }, [pathname, hash, lenis])
 

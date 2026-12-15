@@ -121,3 +121,52 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Route map: the network drifts, a picked route draws in and lands. */
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -8.8;
+  }
+}
+@keyframes route-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes route-land {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes route-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+.route-flow {
+  animation: route-flow 4s linear infinite;
+}
+.route-draw {
+  stroke-dasharray: 1;
+  animation: route-draw 1.2s var(--ease-haul) both;
+}
+.route-land {
+  animation: route-land 1.2s linear both;
+}
+.route-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: route-ping 2.4s ease-out infinite;
+}

@@ -1,58 +1,203 @@
-import { useEffect } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import Photo from '@/components/ui/Photo'
 import Button from '@/components/ui/Button'
-import SignalFlag, { FlagRow } from '@/components/ui/SignalFlag'
-import FlapBoard from '@/components/ui/FlapBoard'
+import RouteMap from '@/components/ui/RouteMap'
+import RoutePicker from '@/components/ui/RoutePicker'
+import AddToEnquiry from '@/components/ui/AddToEnquiry'
+import EnquiryBar from '@/components/ui/EnquiryBar'
+import { inputClass } from '@/components/ui/Form'
+import { FlagRow } from '@/components/ui/SignalFlag'
 import { images } from '@/data/images'
 import { families, collections, products } from '@/data/catalogue'
-import { company, mailto, routes, steps, whatsappLink } from '@/data/company'
+import { company, mailto, steps, whatsappLink } from '@/data/company'
 
-const HOIST = [
-  ['F', 'Foxtrot'],
-  ['A', 'Alfa'],
-  ['M', 'Mike'],
-  ['S', 'Sierra'],
-]
+// Destinations the standing network on the map reaches out to.
+const NETWORK = ['JP', 'CN', 'HK', 'SG', 'AE', 'US', 'NO', 'AU', 'LK', 'IN', 'MY', 'VN', 'KR', 'GB', 'FR', 'ZA', 'SA', 'TH']
 
-// FAMS flown as four signal flags on a halyard, hoisted when the page opens.
-function Halyard() {
+const SUGGESTIONS = ['Yellowfin tuna', 'Lobster', 'Squid', 'Sea cucumber', 'Coral grouper', 'Fish oil']
+
+function Hero() {
+  const [route, setRoute] = useState({ from: 'MV', to: 'JP' })
   return (
-    <div className="relative hidden pl-8 lg:block" aria-hidden="true">
-      <span className="absolute top-0 bottom-0 left-[11px] w-[3px] rounded-full bg-ink" />
-      <span className="absolute -top-2 left-[5px] h-4 w-4 rounded-full bg-ink" />
-      <ul className="space-y-3 pt-6">
-        {HOIST.map(([l, name], i) => (
-          <li key={l} className="flag-hoist flex items-center gap-6" style={{ animationDelay: `${0.25 + i * 0.14}s` }}>
-            <span className="relative -ml-[21px] h-[2px] w-5 bg-ink" />
-            <span className="flag-flutter block" style={{ animationDelay: `${i * 0.4}s` }}>
-              <SignalFlag letter={l} className="h-auto w-[8.5rem] xl:w-[10rem]" />
+    <section className="relative overflow-hidden bg-ink text-white">
+      <div className="mx-auto grid max-w-[88rem] gap-10 px-5 pt-12 pb-14 md:px-8 md:pt-16 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-12 lg:items-center lg:gap-6">
+        <div className="lg:col-span-5">
+          <p className="label text-flag">Seafood trading from Malé, Republic of Maldives, since 2016</p>
+          <h1 className="mt-5 text-[clamp(2.2rem,4vw,3.75rem)]">
+            <span className="block">Any seafood.</span>
+            <span className="block">Any country.</span>
+            <span className="block">One trusted partner.</span>
+          </h1>
+          <p className="mt-6 max-w-[46ch] text-[1.1rem] text-white/75">
+            Live, fresh, chilled, frozen, dried or processed. Name the product and the port; we find it at origin and
+            agree the terms with you directly.
+          </p>
+          <div className="mt-8 hidden lg:block">
+            <RoutePicker from={route.from} to={route.to} onChange={setRoute} />
+          </div>
+        </div>
+        <div className="lg:col-span-7">
+          <RouteMap from={route.from} to={route.to} network={NETWORK} className="w-full text-white" />
+          <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.85rem] text-white/60">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-full bg-signal ring-2 ring-white/80" />
+              Malé, head office
             </span>
-            <span className="label muted">
-              <span className="wide mr-2 text-[1.35rem] font-extrabold text-ink">{l}</span>
-              {name}
+            <span className="inline-flex items-center gap-2">
+              <span className="h-[2px] w-5 bg-flag" />
+              Your route
             </span>
-          </li>
-        ))}
-      </ul>
-    </div>
+            <span className="inline-flex items-center gap-2">
+              <span className="h-px w-5 border-t border-dashed border-white/50" />
+              Example routes, not scheduled services
+            </span>
+          </div>
+        </div>
+        <div className="lg:hidden">
+          <RoutePicker from={route.from} to={route.to} onChange={setRoute} />
+        </div>
+      </div>
+    </section>
   )
 }
 
-function Collection({ image, title, note, body, to, action }) {
+function CatalogueSearch() {
+  const [query, setQuery] = useState('')
+  const results = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    if (!q) return []
+    return products.filter((p) => p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q))
+  }, [query])
+
   return (
-    <article>
-      <div className="aspect-[4/3] overflow-hidden rounded-[3px]">
+    <section>
+      <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-28">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <p className="label text-signal">The catalogue</p>
+            <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)]">{products.length} products, from reef fish to marine collagen</h2>
+          </div>
+          <p className="max-w-[46ch] text-slate lg:col-span-4 lg:col-start-9">
+            Search it here, add what you need to an enquiry, and send it when you are ready. Every listing is a sourcing
+            enquiry, not stock on a shelf.
+          </p>
+        </div>
+
+        <div className="mt-10">
+          <label className="relative block">
+            <span className="sr-only">Search the catalogue</span>
+            <Icon icon="ph:magnifying-glass-bold" width="24" className="absolute top-1/2 left-5 -translate-y-1/2 text-slate" aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by product or species"
+              className={inputClass('light', '!h-16 border-ink/40 pl-14 text-[1.15rem] md:text-[1.3rem]')}
+            />
+          </label>
+
+          {!query && (
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.95rem] text-slate">
+              Try
+              {SUGGESTIONS.map((s) => (
+                <button key={s} type="button" onClick={() => setQuery(s)} className="text-navy underline decoration-navy/30 underline-offset-4 hover:decoration-navy">
+                  {s}
+                </button>
+              ))}
+            </p>
+          )}
+
+          {query && (
+            <div className="mt-4 rounded-[4px] border-2 border-ink/10 bg-white" aria-live="polite">
+              {results.length ? (
+                <ul className="divide-y divide-ink/10">
+                  {results.slice(0, 6).map((p) => (
+                    <li key={p.id} className="grid gap-2 px-5 py-4 md:grid-cols-12 md:items-center">
+                      <div className="md:col-span-4">
+                        <p className="font-bold">{p.name}</p>
+                        <p className="label !text-[0.85rem] text-navy">{p.category}</p>
+                      </div>
+                      <p className="text-[0.95rem] text-slate md:col-span-6">{p.description}</p>
+                      <div className="md:col-span-2 md:text-right">
+                        <AddToEnquiry id={p.id} name={p.name} compact />
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="px-5 py-5 text-slate">
+                  Nothing matches “{query}” in the catalogue. We source beyond the list too:{' '}
+                  <Link to="/quote" className="text-navy underline underline-offset-4">
+                    describe it in a quote request
+                  </Link>
+                  .
+                </p>
+              )}
+              {results.length > 0 && (
+                <Link
+                  to={`/products?q=${encodeURIComponent(query.trim())}#catalogue`}
+                  className="label flex items-center justify-between border-t-2 border-ink/10 px-5 py-3.5 !text-[0.98rem] text-navy hover:bg-mist"
+                >
+                  {results.length > 6 ? `See all ${results.length} matches in the catalogue` : 'Open the full catalogue'}
+                  <Icon icon="ph:arrow-right-bold" width="16" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          )}
+        </div>
+
+        <ul className="mt-14 grid border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+          {families.map((f) => (
+            <li key={f.name} className="border-b rule sm:odd:border-r lg:border-r lg:[&:nth-child(4n)]:border-r-0">
+              <Link
+                to={`/products?family=${encodeURIComponent(f.name)}#catalogue`}
+                className="group flex h-full flex-col gap-1 p-5 transition-colors hover:bg-mist"
+              >
+                <span className="flex items-baseline justify-between gap-4">
+                  <span className="wide text-[1.25rem] font-extrabold group-hover:text-navy">{f.name}</span>
+                  <span className="label muted tabular-nums">{f.count}</span>
+                </span>
+                <span className="text-[0.92rem] text-slate">{f.line}</span>
+              </Link>
+            </li>
+          ))}
+          <li className="border-b rule">
+            <Link to="/products" className="group flex h-full items-center justify-between gap-4 bg-navy p-5 text-white hover:bg-deepnavy">
+              <span className="wide text-[1.25rem] font-extrabold">All {products.length} products</span>
+              <Icon icon="ph:arrow-right-bold" width="20" className="transition-transform group-hover:translate-x-1" aria-hidden="true" />
+            </Link>
+          </li>
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+function SpecSheet({ image, kicker, title, specs, body, to, action }) {
+  return (
+    <article className="grid overflow-hidden rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(11,31,58,0.08)] lg:grid-cols-2">
+      <div className="aspect-[4/3] lg:aspect-auto">
         <Photo image={image} tone="dark" />
       </div>
-      <p className="label mt-6 text-flag">{note}</p>
-      <h3 className="mt-2 text-[clamp(1.7rem,2.6vw,2.4rem)]">{title}</h3>
-      <p className="mt-3 max-w-[48ch] text-white/80">{body}</p>
-      <Link to={to} className="label mt-5 inline-flex items-center gap-2 !text-[1rem] text-white hover:text-flag">
-        {action}
-        <Icon icon="ph:arrow-right-bold" width="16" aria-hidden="true" />
-      </Link>
+      <div className="flex flex-col p-6 md:p-8">
+        <p className="label text-signal">{kicker}</p>
+        <h3 className="mt-2 text-[clamp(1.5rem,2.2vw,1.9rem)]">{title}</h3>
+        <p className="mt-3 text-slate">{body}</p>
+        <dl className="mt-6 border-t-2 border-ink text-[0.95rem]">
+          {specs.map(([k, v]) => (
+            <div key={k} className="flex justify-between gap-6 border-b rule py-2.5">
+              <dt className="label text-slate">{k}</dt>
+              <dd className="text-right">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <Link to={to} className="label mt-6 inline-flex items-center gap-2 !text-[1rem] text-navy hover:text-signal">
+          {action}
+          <Icon icon="ph:arrow-right-bold" width="16" aria-hidden="true" />
+        </Link>
+      </div>
     </article>
   )
 }
@@ -64,59 +209,48 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden">
-        <div className="mx-auto grid min-h-[calc(100svh-4.5rem)] max-w-[88rem] items-center gap-12 px-5 py-14 md:px-8 lg:grid-cols-12">
-          <div className="lg:col-span-8">
-            <FlagRow className="lg:hidden" flagClass="h-9 w-auto" />
-            <p className="label mt-8 text-signal lg:mt-0">Seafood trading from Malé, Republic of Maldives, since 2016</p>
-            <h1 className="mt-5 text-[clamp(2.2rem,4.3vw,4rem)]">
-              <span className="block">Any seafood.</span>
-              <span className="block">Any country.</span>
-              <span className="block">One trusted partner.</span>
-            </h1>
-            <p className="mt-7 max-w-[50ch] text-[1.15rem] text-slate">
-              Live, fresh, chilled, frozen, dried or processed. Tell us what you need and where it should land; we find
-              it at origin and agree the terms with you directly.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button to="/quote">Request a quote</Button>
-              <Button to="/products" variant="outline">
-                Browse {products.length} products
-              </Button>
-            </div>
-          </div>
-          <div className="lg:col-span-4 lg:justify-self-end">
-            <Halyard />
-            <p className="label muted mt-6 hidden lg:block">FAMS, in the International Code of Signals.</p>
-          </div>
-        </div>
-      </section>
+      <Hero />
+      <CatalogueSearch />
 
       {/* Home waters */}
-      <section className="bg-navy text-white">
+      <section className="bg-mist">
         <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-28">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className="text-[clamp(2rem,3.8vw,3.4rem)] lg:col-span-7">Two collections from home waters</h2>
-            <p className="max-w-[46ch] text-white/80 lg:col-span-4 lg:col-start-9">
-              We began on the reef in Malé, processing what Maldivian waters give. These two still come straight from
-              home, each confirmed by species, size and export eligibility before we quote.
+            <div className="lg:col-span-7">
+              <p className="label text-signal">From home waters</p>
+              <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)]">Two collections, straight from the Maldives</h2>
+            </div>
+            <p className="max-w-[46ch] text-slate lg:col-span-4 lg:col-start-9">
+              We began on the reef in Malé, processing what Maldivian waters give. Each lot is confirmed by species,
+              size and export eligibility before we quote.
             </p>
           </div>
-          <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-10">
-            <Collection
+          <div className="mt-12 grid gap-6 xl:grid-cols-2">
+            <SpecSheet
               image={images.reefGrouper}
-              note={`${collections.grouper.length} species, live from Maldivian reefs`}
+              kicker="Live and chilled"
               title="Maldivian grouper"
-              body="Coral grouper, hinds and lyretails, shipped live or chilled where permitted."
+              body="Coral grouper, hinds and lyretails from Maldivian reefs, shipped live or chilled where permitted."
+              specs={[
+                ['Species', `${collections.grouper.length} listed`],
+                ['Condition', 'Live or chilled'],
+                ['Sizes', 'Confirmed per lot'],
+                ['Price and MOQ', 'On request'],
+              ]}
               to="/products#grouper"
-              action="See the grouper collection"
+              action="See the grouper list"
             />
-            <Collection
+            <SpecSheet
               image={images.seaCucumber}
-              note={`${collections.seaCucumber.length} trade names, in English and Chinese`}
+              kicker="Dried, 马尔代夫干海参"
               title="Dried sea cucumber"
-              body="Maldivian dried sea cucumber in pouches, window boxes and glass jars, for wholesale or retail."
+              body="Nine trade names in up to three sizes, listed in English and Chinese, for wholesale or retail."
+              specs={[
+                ['Listings', `${collections.seaCucumber.length} names and sizes`],
+                ['Packaging', '500 g pouch, box, jar'],
+                ['Permits', 'CITES where required'],
+                ['Price and MOQ', 'On request'],
+              ]}
               to="/products#sea-cucumber"
               action="See the sea cucumber list"
             />
@@ -124,87 +258,81 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Catalogue */}
-      <section>
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <h2 className="text-[clamp(2rem,3.4vw,3rem)]">Whatever swims, grows or is caught at sea</h2>
-              <p className="mt-6 max-w-[40ch] text-slate">
-                Seven families, sourced from whichever country supplies them best. Every listing is a sourcing enquiry,
-                not stock on a shelf.
-              </p>
-              <Button to="/products" variant="outline" className="mt-8">
-                Open the catalogue
-              </Button>
-            </div>
-          </div>
-          <ul className="border-t-2 border-ink lg:col-span-7 lg:col-start-6">
-            {families.map((f) => (
-              <li key={f.name} className="border-b rule">
-                <Link
-                  to={`/products?family=${encodeURIComponent(f.name)}#catalogue`}
-                  className="group grid grid-cols-[1fr_auto] items-center gap-x-6 gap-y-1 px-1 py-6 transition-colors hover:bg-mist md:px-4"
-                >
-                  <span className="wide text-[clamp(1.35rem,2.2vw,1.9rem)] leading-tight font-extrabold group-hover:text-navy">
-                    {f.name}
-                  </span>
-                  <span className="label muted row-span-2 flex items-center gap-3 tabular-nums">
-                    {f.count}
-                    <Icon
-                      icon="ph:arrow-right-bold"
-                      width="18"
-                      className="text-navy transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                  <span className="text-[0.95rem] text-slate">{f.line}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       {/* Process */}
-      <section className="bg-mist">
+      <section>
         <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-28">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 className="text-[clamp(2rem,3.8vw,3.4rem)] lg:col-span-6">From enquiry to cargo</h2>
+            <div className="lg:col-span-7">
+              <p className="label text-signal">How it works</p>
+              <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)]">From enquiry to cargo</h2>
+            </div>
             <p className="max-w-[46ch] text-slate lg:col-span-4 lg:col-start-9">
               No checkout and no third-party sellers. One conversation with FAMS GROUP, from the first question to the
               bill of lading.
             </p>
           </div>
-          <ol className="mt-14 border-t-2 border-ink">
+          <ol className="relative mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+            <span aria-hidden="true" className="absolute top-[1.1rem] right-0 left-0 hidden h-[2px] bg-[repeating-linear-gradient(90deg,var(--color-ink)_0_10px,transparent_10px_18px)] opacity-25 lg:block" />
             {steps.map((s, i) => (
-              <li key={s.title} className="grid gap-x-8 gap-y-2 border-b rule py-8 md:grid-cols-12 md:items-baseline">
-                <span className="narrow text-[2.6rem] leading-none font-extrabold text-signal tabular-nums md:col-span-1">
+              <li key={s.title} className="relative">
+                <span className="narrow relative grid h-9 w-9 place-items-center rounded-full bg-navy text-[1.1rem] font-extrabold text-white ring-8 ring-harbour">
                   {i + 1}
                 </span>
-                <h3 className="text-[clamp(1.35rem,2vw,1.75rem)] md:col-span-4">{s.title}</h3>
-                <p className="max-w-[56ch] text-slate md:col-span-6 md:col-start-7">{s.body}</p>
+                <h3 className="mt-5 text-[1.35rem]">{s.title}</h3>
+                <p className="mt-2 max-w-[38ch] text-slate">{s.body}</p>
               </li>
             ))}
           </ol>
+          <div className="mt-12 flex flex-wrap gap-3">
+            <Button to="/quote">Request a quote</Button>
+            <Button to="/terms" variant="outline">
+              Terms and payment
+            </Button>
+          </div>
         </div>
       </section>
 
-      {/* Routes */}
-      <section className="bg-ink text-white">
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <h2 className="text-[clamp(2rem,3.8vw,3.4rem)]">Any port to any port</h2>
-            <p className="mt-6 max-w-[42ch] text-white/75">
-              Goods travel straight from the country of origin to yours, without passing through the Maldives. Each
-              route is checked against availability, the law at both ends, permits and logistics.
+      {/* Company docket */}
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-5">
+            <p className="label text-flag">Who you are dealing with</p>
+            <h2 className="mt-3 text-[clamp(1.9rem,3.4vw,3rem)]">A registered Maldivian company, on every document</h2>
+            <p className="mt-6 max-w-[46ch] text-white/80">
+              FAMS GROUP is the only seller on this site. Quotations, invoices and payment details come from us alone,
+              through the channels listed here.
             </p>
-            <p className="mt-6 text-[0.9rem] text-white/55">
-              Example routes buyers can ask for. They are not scheduled services or completed shipments.
-            </p>
+            <Link to="/about" className="label mt-6 inline-flex items-center gap-2 !text-[1rem] hover:text-flag">
+              About the company
+              <Icon icon="ph:arrow-right-bold" width="16" aria-hidden="true" />
+            </Link>
           </div>
-          <div className="lg:col-span-8">
-            <FlapBoard rows={routes} />
+          <div className="lg:col-span-6 lg:col-start-7">
+            <div className="rounded-[4px] bg-white p-6 text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.6)] md:p-8">
+              <div className="flex flex-col-reverse items-start justify-between gap-4 border-b-2 border-ink pb-4 sm:flex-row sm:gap-6">
+                <div>
+                  <p className="label text-slate">Company docket</p>
+                  <p className="mt-1 text-[1.05rem] font-extrabold sm:text-[1.15rem]" style={{ fontStretch: "112%" }}>{company.legalName}</p>
+                </div>
+                <FlagRow flagClass="h-5 w-auto" className="shrink-0" />
+              </div>
+              <dl className="text-[0.95rem]">
+                {[
+                  ['Registration', company.registration],
+                  ['Established', company.established],
+                  ['Head office', company.headOffice],
+                  ['Managing director', company.managingDirector],
+                  ['Payment', 'Bank transfer (TT), or USDT where permitted'],
+                  ['Compliance', 'Lawful origin, permits and CITES where required'],
+                  ['Official channels', `${company.email}, WhatsApp ${company.whatsappDisplay}`],
+                ].map(([k, v]) => (
+                  <div key={k} className="grid gap-0.5 border-b rule py-3 sm:grid-cols-[10rem_1fr] sm:gap-4">
+                    <dt className="label text-slate">{k}</dt>
+                    <dd className="break-words">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
@@ -213,12 +341,12 @@ export default function Home() {
       <section className="bg-signal text-white">
         <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <h2 className="text-[clamp(2.2rem,4.4vw,3.9rem)]">Tell us what you need</h2>
-            <p className="mt-6 max-w-[48ch] text-[1.1rem] text-white/90">
+            <h2 className="text-[clamp(2rem,3.8vw,3.4rem)]">Tell us what you need</h2>
+            <p className="mt-5 max-w-[48ch] text-[1.1rem] text-white/90">
               Product, quantity, origin, destination and shipping terms. Build an enquiry from the catalogue, or message
               us directly.
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button to="/quote" variant="light">
                 Request a quote
               </Button>
@@ -236,7 +364,7 @@ export default function Home() {
             </a>
           </div>
           <div className="self-end border-t-2 border-white/70 pt-6 lg:col-span-4 lg:col-start-9">
-            <h3 className="text-[1.5rem]">Producer, processor or exporter?</h3>
+            <h3 className="text-[1.4rem]">Producer, processor or exporter?</h3>
             <p className="mt-3 text-white/90">
               Propose your products for the FAMS catalogue. We review every offer on quality, legality and terms.
             </p>
@@ -247,6 +375,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <EnquiryBar />
     </>
   )
 }

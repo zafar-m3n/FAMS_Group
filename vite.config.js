@@ -14,7 +14,7 @@ export default defineConfig({
         advancedChunks: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },
-            { name: 'motion', test: /node_modules[\\/](gsap|@gsap|lenis)[\\/]/ },
+            { name: 'motion', test: /node_modules[\\/]lenis[\\/]/ },
           ],
         },
       },

@@ -5,6 +5,7 @@ import PageHero from '@/components/ui/PageHero'
 import Photo from '@/components/ui/Photo'
 import AddToEnquiry from '@/components/ui/AddToEnquiry'
 import EnquiryBar from '@/components/ui/EnquiryBar'
+import { inputClass } from '@/components/ui/Form'
 import { products, families, collections } from '@/data/catalogue'
 import { images } from '@/data/images'
 
@@ -38,7 +39,7 @@ function ProductRow({ p }) {
 export default function Products() {
   const [params, setParams] = useSearchParams()
   const family = FILTERS.includes(params.get('family')) ? params.get('family') : 'All'
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(() => params.get('q') || '')
   const [limit, setLimit] = useState(PAGE)
 
   useEffect(() => setLimit(PAGE), [family, query])
@@ -84,7 +85,7 @@ export default function Products() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search by name or species: yellowfin, Epinephelus, squid rings"
-                className="w-full rounded-[3px] border-2 border-ink/15 bg-white py-3 pr-4 pl-12 text-[1.05rem] outline-none placeholder:text-slate/70 focus:border-navy"
+                className={inputClass('light', 'pl-12 text-[1.05rem]')}
               />
             </label>
             <div className="relative -mx-5 mt-3 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Filter by family">

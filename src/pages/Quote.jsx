@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import PageHero from '@/components/ui/PageHero'
 import Button from '@/components/ui/Button'
+import { Dropdown, Field, Input, TextArea } from '@/components/ui/Form'
 import { useQuote } from '@/context/QuoteContext'
 import { products, countries } from '@/data/catalogue'
 import { company, mailto, whatsappLink } from '@/data/company'
@@ -29,32 +30,6 @@ const EMPTY = {
   notes: '',
 }
 
-const field =
-  'mt-1.5 w-full rounded-[3px] border-2 border-ink/15 bg-white px-3.5 py-2.5 text-[1rem] text-ink outline-none transition-colors placeholder:text-slate/60 hover:border-ink/30 focus:border-navy'
-
-function Field({ label, required, wide, children }) {
-  return (
-    <label className={`block ${wide ? 'md:col-span-2' : ''}`}>
-      <span className="label !text-[0.92rem]">
-        {label}
-        {required && <span className="text-signal"> *</span>}
-      </span>
-      {children}
-    </label>
-  )
-}
-
-function Select({ value, onChange, options, placeholder, required }) {
-  return (
-    <select className={field} value={value} onChange={onChange} required={required}>
-      {placeholder !== undefined && <option value="">{placeholder}</option>}
-      {options.map((o) => (
-        <option key={o}>{o}</option>
-      ))}
-    </select>
-  )
-}
-
 const countryNames = countries.map((c) => c.name)
 
 function Part({ index, title, children }) {
@@ -72,7 +47,12 @@ function Part({ index, title, children }) {
 
 export default function Quote() {
   const { items, update, remove, clear } = useQuote()
-  const [form, setForm] = useState(EMPTY)
+  const [params] = useSearchParams()
+  const [form, setForm] = useState(() => {
+    // A route picked on the homepage arrives as ?from=Country&to=Country.
+    const known = (n) => (n && countryNames.includes(n) ? n : '')
+    return { ...EMPTY, source: known(params.get('from')), destination: known(params.get('to')) }
+  })
   const [draft, setDraft] = useState('')
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
@@ -86,10 +66,11 @@ export default function Quote() {
     [items],
   )
 
-  const set = (k) => (e) => {
-    setForm((f) => ({ ...f, [k]: e.target.value }))
+  const setVal = (k) => (v) => {
+    setForm((f) => ({ ...f, [k]: v }))
     setDraft('')
   }
+  const set = (k) => (e) => setVal(k)(e.target.value)
 
   const prepare = (e) => {
     e.preventDefault()
@@ -157,37 +138,30 @@ export default function Quote() {
                     <li key={l.product.id} className="grid gap-3 p-4 md:grid-cols-12 md:items-center">
                       <p className="font-bold md:col-span-6">{l.product.name}</p>
                       <div className="flex gap-3 md:col-span-4">
-                        <label className="flex-1">
-                          <span className="sr-only">Quantity for {l.product.name}</span>
-                          <input
-                            type="number"
-                            min="0"
-                            step="any"
-                            inputMode="decimal"
-                            placeholder="Quantity"
-                            value={l.quantity}
-                            onChange={(e) => {
-                              update(l.product.id, { quantity: e.target.value })
-                              setDraft('')
-                            }}
-                            className={`${field} mt-0`}
-                          />
-                        </label>
-                        <label>
-                          <span className="sr-only">Unit for {l.product.name}</span>
-                          <select
-                            value={l.unit}
-                            onChange={(e) => {
-                              update(l.product.id, { unit: e.target.value })
-                              setDraft('')
-                            }}
-                            className={`${field} mt-0`}
-                          >
-                            {UNITS.map((u) => (
-                              <option key={u}>{u}</option>
-                            ))}
-                          </select>
-                        </label>
+                        <Input
+                          type="number"
+                          min="0"
+                          step="any"
+                          inputMode="decimal"
+                          placeholder="Quantity"
+                          aria-label={`Quantity for ${l.product.name}`}
+                          value={l.quantity}
+                          onChange={(e) => {
+                            update(l.product.id, { quantity: e.target.value })
+                            setDraft('')
+                          }}
+                          className="flex-1"
+                        />
+                        <Dropdown
+                          className="w-40"
+                          aria-label={`Unit for ${l.product.name}`}
+                          options={UNITS}
+                          value={l.unit}
+                          onChange={(v) => {
+                            update(l.product.id, { unit: v })
+                            setDraft('')
+                          }}
+                        />
                       </div>
                       <div className="md:col-span-2 md:text-right">
                         <button
@@ -238,22 +212,22 @@ export default function Quote() {
           <Part index="2" title="Your details">
             <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
               <Field label="Company name" required>
-                <input className={field} value={form.company} onChange={set('company')} required autoComplete="organization" />
+                <Input value={form.company} onChange={set('company')} required autoComplete="organization" />
               </Field>
               <Field label="Contact person" required>
-                <input className={field} value={form.contact} onChange={set('contact')} required autoComplete="name" />
+                <Input value={form.contact} onChange={set('contact')} required autoComplete="name" />
               </Field>
               <Field label="Business email" required>
-                <input type="email" className={field} value={form.email} onChange={set('email')} required autoComplete="email" />
+                <Input type="email" value={form.email} onChange={set('email')} required autoComplete="email" />
               </Field>
               <Field label="Phone or WhatsApp">
-                <input type="tel" className={field} value={form.phone} onChange={set('phone')} autoComplete="tel" />
+                <Input type="tel" value={form.phone} onChange={set('phone')} autoComplete="tel" />
               </Field>
               <Field label="Your country" required>
-                <Select value={form.country} onChange={set('country')} options={countryNames} placeholder="Select country" required />
+                <Dropdown value={form.country} onChange={setVal('country')} options={countryNames} placeholder="Select country" required />
               </Field>
               <Field label="WeChat ID">
-                <input className={field} value={form.wechat} onChange={set('wechat')} />
+                <Input value={form.wechat} onChange={set('wechat')} />
               </Field>
             </div>
           </Part>
@@ -261,36 +235,33 @@ export default function Quote() {
           <Part index="3" title="Shipping and terms">
             <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
               <Field label="Source country">
-                <Select value={form.source} onChange={set('source')} options={countryNames} placeholder="Any, let FAMS recommend" />
+                <Dropdown value={form.source} onChange={setVal('source')} options={countryNames} placeholder="Any, let FAMS recommend" clearable />
               </Field>
               <Field label="Destination country" required>
-                <Select
-                  value={form.destination}
-                  onChange={set('destination')}
+                <Dropdown value={form.destination} onChange={setVal('destination')}
                   options={countryNames}
                   placeholder="Select country"
                   required
                 />
               </Field>
               <Field label="Delivery port or city">
-                <input className={field} value={form.port} onChange={set('port')} />
+                <Input value={form.port} onChange={set('port')} />
               </Field>
               <Field label="Requested delivery date">
-                <input type="date" className={field} value={form.date} onChange={set('date')} />
+                <Input type="date" value={form.date} onChange={set('date')} />
               </Field>
               <Field label="Trade term">
-                <Select value={form.term} onChange={set('term')} options={TERMS} />
+                <Dropdown value={form.term} onChange={setVal('term')} options={TERMS} />
               </Field>
               <Field label="Product condition">
-                <Select value={form.condition} onChange={set('condition')} options={CONDITIONS} />
+                <Dropdown value={form.condition} onChange={setVal('condition')} options={CONDITIONS} />
               </Field>
               <Field label="Payment method">
-                <Select value={form.payment} onChange={set('payment')} options={PAYMENTS} />
+                <Dropdown value={form.payment} onChange={setVal('payment')} options={PAYMENTS} />
               </Field>
               <Field label="Specifications or other products" wide>
-                <textarea
+                <TextArea
                   rows={4}
-                  className={`${field} resize-y`}
                   value={form.notes}
                   onChange={set('notes')}
                   placeholder="Species, size, grade, packaging, or a product that is not in the catalogue"
