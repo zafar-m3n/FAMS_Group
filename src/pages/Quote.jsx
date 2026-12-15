@@ -30,14 +30,14 @@ const EMPTY = {
 }
 
 const field =
-  'mt-2 w-full border-b border-pearl/20 bg-transparent py-2.5 text-[1.05rem] text-pearl outline-none transition-colors duration-300 placeholder:text-pearl/30 hover:border-pearl/40 focus:border-lagoon'
+  'mt-1.5 w-full rounded-[3px] border-2 border-ink/15 bg-white px-3.5 py-2.5 text-[1rem] text-ink outline-none transition-colors placeholder:text-slate/60 hover:border-ink/30 focus:border-navy'
 
 function Field({ label, required, wide, children }) {
   return (
     <label className={`block ${wide ? 'md:col-span-2' : ''}`}>
-      <span className="text-[0.85rem] text-pearl/60">
+      <span className="label !text-[0.92rem]">
         {label}
-        {required && <span className="text-lagoon"> *</span>}
+        {required && <span className="text-signal"> *</span>}
       </span>
       {children}
     </label>
@@ -57,19 +57,15 @@ function Select({ value, onChange, options, placeholder, required }) {
 
 const countryNames = countries.map((c) => c.name)
 
-function Chapter({ index, title, children }) {
+function Part({ index, title, children }) {
   return (
-    <fieldset className="border-t hairline pt-10">
+    <fieldset className="grid gap-8 border-t-2 border-ink pt-8 lg:grid-cols-12">
       <legend className="sr-only">{title}</legend>
-      <div className="grid gap-8 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <p className="font-display text-xl text-lagoon italic">{index}</p>
-          <h2 className="mt-2 text-[clamp(2.2rem,3.6vw,3.4rem)]" aria-hidden="true">
-            {title}
-          </h2>
-        </div>
-        <div className="lg:col-span-8">{children}</div>
+      <div className="flex items-baseline gap-4 lg:col-span-4" aria-hidden="true">
+        <span className="narrow text-[2.6rem] leading-none font-extrabold text-signal">{index}</span>
+        <h2 className="text-[clamp(1.5rem,2.2vw,1.9rem)]">{title}</h2>
       </div>
+      <div className="lg:col-span-8">{children}</div>
     </fieldset>
   )
 }
@@ -144,23 +140,23 @@ export default function Quote() {
 
   return (
     <>
-      <PageHero title="Request a quote" kicker="Three steps, no checkout">
-        <p>
+      <PageHero title="Request a quote" kicker="Three parts, no checkout">
+        <p className="text-slate">
           Build your enquiry here, then send it to FAMS GROUP by email or WhatsApp. Nothing is ordered or paid for on
           this site; every enquiry is non-binding until we agree terms with you directly.
         </p>
       </PageHero>
 
-      <section className="relative pb-40">
-        <form onSubmit={prepare} className="mx-auto max-w-[90rem] space-y-24 px-5 md:px-10">
-          <Chapter index="One" title="Your products">
+      <section className="pt-14 pb-24 md:pt-20">
+        <form onSubmit={prepare} className="mx-auto max-w-[88rem] space-y-16 px-5 md:px-8">
+          <Part index="1" title="Your products">
             {lines.length ? (
               <>
-                <ul className="border-t hairline">
+                <ul className="divide-y divide-ink/10 rounded-[3px] border-2 border-ink/15 bg-white">
                   {lines.map((l) => (
-                    <li key={l.product.id} className="grid gap-4 border-b hairline py-6 md:grid-cols-12 md:items-center">
-                      <p className="font-display text-[1.6rem] leading-tight md:col-span-6">{l.product.name}</p>
-                      <div className="flex gap-4 md:col-span-4">
+                    <li key={l.product.id} className="grid gap-3 p-4 md:grid-cols-12 md:items-center">
+                      <p className="font-bold md:col-span-6">{l.product.name}</p>
+                      <div className="flex gap-3 md:col-span-4">
                         <label className="flex-1">
                           <span className="sr-only">Quantity for {l.product.name}</span>
                           <input
@@ -200,7 +196,7 @@ export default function Quote() {
                             remove(l.product.id)
                             setDraft('')
                           }}
-                          className="text-[0.85rem] text-pearl/55 transition-colors hover:text-pearl"
+                          className="label !text-[0.92rem] text-signal hover:underline"
                           aria-label={`Remove ${l.product.name}`}
                         >
                           Remove
@@ -209,8 +205,9 @@ export default function Quote() {
                     </li>
                   ))}
                 </ul>
-                <div className="mt-6 flex flex-wrap gap-x-8 gap-y-2 text-[0.95rem]">
-                  <Link to="/products" className="border-b border-pearl/40 pb-0.5 hover:border-pearl">
+                <div className="mt-5 flex flex-wrap gap-x-8 gap-y-2">
+                  <Link to="/products" className="label inline-flex items-center gap-2 !text-[1rem] text-navy">
+                    <Icon icon="ph:plus-bold" width="15" aria-hidden="true" />
                     Add more products
                   </Link>
                   <button
@@ -219,27 +216,27 @@ export default function Quote() {
                       clear()
                       setDraft('')
                     }}
-                    className="text-pearl/55 hover:text-pearl"
+                    className="label !text-[1rem] text-slate hover:text-ink"
                   >
                     Clear the list
                   </button>
                 </div>
               </>
             ) : (
-              <div>
-                <p className="max-w-[46ch] text-lg text-pearl/75">
-                  Your list is empty. Choose products from the catalogue, or describe what you need under
-                  specifications below.
+              <div className="rounded-[3px] border-2 border-dashed border-ink/20 p-6">
+                <p className="max-w-[50ch] text-slate">
+                  Your list is empty. Choose products from the catalogue, or describe what you need under specifications
+                  below.
                 </p>
-                <Button to="/products" variant="quiet" className="mt-6">
+                <Button to="/products" variant="outline" className="mt-5">
                   Browse the catalogue
                 </Button>
               </div>
             )}
-          </Chapter>
+          </Part>
 
-          <Chapter index="Two" title="Your details">
-            <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <Part index="2" title="Your details">
+            <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
               <Field label="Company name" required>
                 <input className={field} value={form.company} onChange={set('company')} required autoComplete="organization" />
               </Field>
@@ -259,10 +256,10 @@ export default function Quote() {
                 <input className={field} value={form.wechat} onChange={set('wechat')} />
               </Field>
             </div>
-          </Chapter>
+          </Part>
 
-          <Chapter index="Three" title="Shipping and terms">
-            <div className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+          <Part index="3" title="Shipping and terms">
+            <div className="grid gap-x-6 gap-y-5 md:grid-cols-2">
               <Field label="Source country">
                 <Select value={form.source} onChange={set('source')} options={countryNames} placeholder="Any, let FAMS recommend" />
               </Field>
@@ -302,41 +299,41 @@ export default function Quote() {
             </div>
 
             {error && (
-              <p role="alert" className="mt-8 border-l border-signal pl-4 text-pearl">
+              <p role="alert" className="mt-6 border-l-4 border-signal bg-white px-4 py-3">
                 {error}
               </p>
             )}
 
-            <div className="mt-12 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-6">
               <Button type="submit">Prepare enquiry</Button>
-              <p className="caption max-w-[52ch]">
+              <p className="max-w-[52ch] text-[0.9rem] text-slate">
                 Preparing does not send anything. Once you send it, FAMS GROUP keeps your business contact details to
                 reply and manage your enquiry. Privacy requests: {company.email}.
               </p>
             </div>
-          </Chapter>
+          </Part>
 
           {draft && (
-            <div className="rounded-[6px] border border-pearl/15 bg-deep/70 p-6 backdrop-blur-xl md:p-12">
-              <div className="grid gap-10 lg:grid-cols-12">
+            <div className="rounded-[4px] bg-navy p-6 text-white md:p-10">
+              <div className="grid gap-8 lg:grid-cols-12">
                 <div className="lg:col-span-4">
-                  <h2 className="text-[clamp(2.4rem,4vw,3.8rem)]">Ready to send</h2>
-                  <p className="mt-4 text-pearl/70">Check the details, then choose how to send them to FAMS GROUP.</p>
-                  <div className="mt-8 flex flex-col items-start gap-3">
-                    <Button href={mailto(`Quotation request: ${form.company}`, draft)}>
-                      <Icon icon="ph:envelope-simple-light" width="20" aria-hidden="true" />
+                  <h2 className="text-[clamp(1.7rem,2.6vw,2.3rem)]">Ready to send</h2>
+                  <p className="mt-3 text-white/80">Check the details, then choose how to send them to FAMS GROUP.</p>
+                  <div className="mt-6 flex flex-col items-start gap-3">
+                    <Button href={mailto(`Quotation request: ${form.company}`, draft)} variant="light">
+                      <Icon icon="ph:envelope-simple-bold" width="18" aria-hidden="true" />
                       Send by email
                     </Button>
-                    <Button href={whatsappLink(draft)} variant="quiet" target="_blank" rel="noreferrer">
-                      <Icon icon="ph:whatsapp-logo-light" width="20" aria-hidden="true" />
+                    <Button href={whatsappLink(draft)} variant="ghost" target="_blank" rel="noreferrer">
+                      <Icon icon="ph:whatsapp-logo-bold" width="18" aria-hidden="true" />
                       Send on WhatsApp
                     </Button>
-                    <Button variant="quiet" onClick={copy}>
-                      <Icon icon={copied ? 'ph:check-light' : 'ph:copy-light'} width="20" aria-hidden="true" />
+                    <Button variant="ghost" onClick={copy}>
+                      <Icon icon={copied ? 'ph:check-bold' : 'ph:copy-bold'} width="18" aria-hidden="true" />
                       {copied ? 'Copied' : 'Copy for WeChat'}
                     </Button>
                   </div>
-                  <p className="caption mt-4" aria-live="polite">
+                  <p className="mt-3 text-[0.9rem] text-white/70" aria-live="polite">
                     {copied ? 'Copied. Paste it into your WeChat message to FAMS GROUP.' : ''}
                   </p>
                 </div>
@@ -346,24 +343,19 @@ export default function Quote() {
                   value={draft}
                   rows={Math.min(24, draft.split('\n').length + 1)}
                   aria-label="Prepared enquiry"
-                  className="w-full resize-y rounded-[4px] border border-pearl/10 bg-abyss/60 p-5 text-[0.95rem] leading-relaxed text-pearl/85 outline-none focus:border-lagoon/60 lg:col-span-8"
+                  className="w-full resize-y rounded-[3px] bg-white p-5 text-[0.95rem] leading-relaxed text-ink outline-none focus:ring-4 focus:ring-flag lg:col-span-8"
                 />
               </div>
             </div>
           )}
 
-          <p className="text-pearl/60">
+          <p className="text-slate">
             Prefer to write directly?{' '}
-            <a className="text-pearl underline decoration-pearl/30 underline-offset-4 hover:decoration-pearl" href={mailto('Seafood quotation request')}>
+            <a className="text-navy underline underline-offset-4" href={mailto('Seafood quotation request')}>
               {company.email}
             </a>{' '}
             or{' '}
-            <a
-              className="text-pearl underline decoration-pearl/30 underline-offset-4 hover:decoration-pearl"
-              href={whatsappLink()}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a className="text-navy underline underline-offset-4" href={whatsappLink()} target="_blank" rel="noreferrer">
               WhatsApp {company.whatsappDisplay}
             </a>
             .

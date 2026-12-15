@@ -11,7 +11,7 @@ const Terms = lazy(() => import('@/pages/Terms'))
 const NotFound = lazy(() => import('@/pages/NotFound'))
 
 const page = (Page) => (
-  <Suspense fallback={<div className="min-h-screen bg-lagoon" />}>
+  <Suspense fallback={<div className="min-h-screen bg-harbour" />}>
     <Page />
   </Suspense>
 )

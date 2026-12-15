@@ -1,23 +1,24 @@
 import { Icon } from '@iconify/react'
 import { useQuote } from '@/context/QuoteContext'
 
-// Toggles a product in the enquiry list, and says which state it is in.
-export default function AddToEnquiry({ id, name, compact = false }) {
+export default function AddToEnquiry({ id, name, compact = false, tone = 'light' }) {
   const { has, add, remove } = useQuote()
   const added = has(id)
+  const idle =
+    tone === 'dark' ? 'border-white/50 text-white hover:border-white hover:bg-white/10' : 'border-ink/70 text-ink hover:bg-ink hover:text-white'
 
   return (
     <button
       type="button"
       onClick={() => (added ? remove(id) : add(id))}
       aria-pressed={added}
-      aria-label={added ? `Remove ${name} from enquiry` : `Add ${name} to enquiry`}
-      className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[0.85rem] whitespace-nowrap transition-[color,background-color,border-color] duration-500 ease-[var(--ease-tide)] ${
-        added ? 'border-kelp bg-kelp/15 text-[#7fe0b0] hover:bg-kelp/25' : 'border-pearl/25 text-pearl/85 hover:border-pearl/70 hover:text-pearl'
+      aria-label={`${added ? 'Remove' : 'Add'} ${name} ${added ? 'from' : 'to'} enquiry`}
+      className={`label inline-flex shrink-0 items-center gap-2 rounded-[3px] border-2 px-3.5 py-2 !text-[0.9rem] whitespace-nowrap transition-colors duration-200 ${
+        added ? 'border-kelp bg-kelp text-white hover:bg-[#066635]' : idle
       }`}
     >
-      <Icon icon={added ? 'ph:check-light' : 'ph:plus-light'} width="15" aria-hidden="true" />
-      {compact ? (added ? 'Added' : 'Enquire') : added ? 'In your enquiry' : 'Add to enquiry'}
+      <Icon icon={added ? 'ph:check-bold' : 'ph:plus-bold'} width="15" aria-hidden="true" />
+      {added ? (compact ? 'Added' : 'In your enquiry') : compact ? 'Enquire' : 'Add to enquiry'}
     </button>
   )
 }

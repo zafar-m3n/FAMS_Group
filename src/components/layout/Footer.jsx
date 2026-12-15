@@ -1,38 +1,47 @@
 import { Link } from 'react-router-dom'
 import { company, mailto, nav, whatsappLink } from '@/data/company'
+import { FlagRow } from '@/components/ui/SignalFlag'
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-pearl/10 bg-abyss">
-      <div className="mx-auto grid max-w-[90rem] gap-14 px-5 pt-24 pb-12 md:grid-cols-12 md:px-10">
-        <div className="md:col-span-5">
-          <p className="max-w-[26ch] font-display text-3xl leading-tight md:text-4xl">
+    <footer className="bg-ink text-white">
+      <div className="mx-auto grid max-w-[88rem] gap-12 px-5 pt-20 pb-14 md:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <FlagRow flagClass="h-9 w-auto" />
+          <p className="wide mt-8 max-w-[22ch] text-[1.6rem] leading-tight font-extrabold">
             Seafood from any shore, delivered to any port.
           </p>
-          <div className="mt-8 space-y-1.5 text-pearl/80">
-            <a className="block w-fit transition-colors hover:text-lagoon" href={mailto()}>
+          <div className="mt-8 space-y-2">
+            <a className="block w-fit border-b border-white/30 hover:border-white" href={mailto('Enquiry for FAMS GROUP')}>
               {company.email}
             </a>
-            <a className="block w-fit transition-colors hover:text-lagoon" href={whatsappLink()} target="_blank" rel="noreferrer">
+            <a
+              className="block w-fit border-b border-white/30 hover:border-white"
+              href={whatsappLink()}
+              target="_blank"
+              rel="noreferrer"
+            >
               WhatsApp {company.whatsappDisplay}
             </a>
           </div>
         </div>
-        <nav aria-label="Footer" className="md:col-span-3 md:col-start-7">
-          <p className="caption mb-4">Explore</p>
-          <ul className="space-y-2">
+
+        <nav aria-label="Footer" className="lg:col-span-3 lg:col-start-7">
+          <p className="label text-white/60">Pages</p>
+          <ul className="mt-4 space-y-2">
             {[{ to: '/', label: 'Home' }, ...nav, { to: '/quote', label: 'Request a quote' }].map((n) => (
               <li key={n.to}>
-                <Link className="text-pearl/80 transition-colors hover:text-pearl" to={n.to}>
+                <Link to={n.to} className="hover:text-flag">
                   {n.label}
                 </Link>
               </li>
             ))}
           </ul>
         </nav>
-        <div className="md:col-span-3">
-          <p className="caption mb-4">Registered office</p>
-          <address className="space-y-1 text-pearl/80 not-italic">
+
+        <div className="lg:col-span-3">
+          <p className="label text-white/60">Registered office</p>
+          <address className="mt-4 space-y-1 not-italic">
             <span className="block">{company.legalName}</span>
             <span className="block">{company.headOffice}</span>
             <span className="block">Registration {company.registration}</span>
@@ -41,17 +50,13 @@ export default function Footer() {
         </div>
       </div>
 
-      <div aria-hidden="true" className="pointer-events-none select-none">
-        <p className="-mb-[0.22em] text-center font-display text-[16.5vw] whitespace-nowrap leading-[0.85] tracking-[-0.04em] text-transparent [-webkit-text-stroke:1px_rgba(234,242,242,0.12)]">
-          FAMS Group
-        </p>
-      </div>
-
-      <div className="relative mx-auto flex max-w-[90rem] flex-wrap justify-between gap-3 border-t border-pearl/10 px-5 py-6 md:px-10">
-        <p className="caption">
-          © {new Date().getFullYear()} {company.legalName}
-        </p>
-        <p className="caption">Listings are sourcing enquiries, not confirmed stock.</p>
+      <div className="border-t border-white/15">
+        <div className="mx-auto flex max-w-[88rem] flex-wrap justify-between gap-3 px-5 py-6 text-[0.85rem] text-white/60 md:px-8">
+          <p>
+            © {new Date().getFullYear()} {company.legalName}
+          </p>
+          <p>Listings are sourcing enquiries, not confirmed stock.</p>
+        </div>
       </div>
     </footer>
   )

@@ -24,13 +24,13 @@ const sections = [
   { id: 'marine-compliance', title: 'Marine speciality products' },
 ]
 
-const link = 'text-pearl underline decoration-pearl/30 underline-offset-4 hover:decoration-pearl'
+const link = 'text-navy underline underline-offset-4 hover:text-signal'
 
 function Block({ id, title, children }) {
   return (
-    <section id={id} className="scroll-mt-28 border-t hairline py-16 md:py-20">
-      <h2 className="text-[clamp(2.2rem,3.8vw,3.6rem)]">{title}</h2>
-      <div className="mt-8 max-w-[66ch] space-y-5 text-pearl/80">{children}</div>
+    <section id={id} className="scroll-mt-28 border-t-2 border-ink pt-8 pb-14">
+      <h2 className="text-[clamp(1.6rem,2.6vw,2.2rem)]">{title}</h2>
+      <div className="mt-6 max-w-[68ch] space-y-4 text-[#2c3d55]">{children}</div>
     </section>
   )
 }
@@ -39,96 +39,94 @@ export default function Terms() {
   return (
     <>
       <PageHero title="Terms of trade" kicker="Terms and payment">
-        <p>How FAMS GROUP trades, how payment works, and what we can and cannot supply.</p>
+        <p className="text-slate">How FAMS GROUP trades, how payment works, and what we can and cannot supply.</p>
       </PageHero>
 
-      <div className="relative pb-32">
-        <div className="mx-auto grid max-w-[90rem] gap-12 px-5 md:px-10 lg:grid-cols-12">
-          <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
-            <ul className="sticky top-28 space-y-3 border-t hairline pt-6">
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`} className="text-[0.9rem] text-pearl/55 transition-colors hover:text-pearl">
-                    {s.title}
-                  </a>
+      <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-16 md:px-8 md:py-20 lg:grid-cols-12">
+        <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
+          <ul className="sticky top-28 space-y-1 border-l-2 border-ink/15">
+            {sections.map((s) => (
+              <li key={s.id}>
+                <a href={`#${s.id}`} className="label -ml-[2px] block border-l-2 border-transparent py-1.5 pl-4 text-slate hover:border-signal hover:text-ink">
+                  {s.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="lg:col-span-8 lg:col-start-5">
+          <Block id="trading" title="Supply and trading policy">
+            <ol className="space-y-4">
+              {policy.map((p, i) => (
+                <li key={p} className="grid grid-cols-[2.25rem_1fr]">
+                  <span className="narrow text-[1.2rem] font-extrabold text-signal tabular-nums">{i + 1}</span>
+                  <span>{p}</span>
                 </li>
               ))}
-            </ul>
-          </nav>
+            </ol>
+          </Block>
 
-          <div className="lg:col-span-8 lg:col-start-5">
-            <Block id="trading" title="Supply and trading policy">
-              <ol className="space-y-5">
-                {policy.map((p, i) => (
-                  <li key={p} className="grid grid-cols-[2.5rem_1fr]">
-                    <span className="font-display text-lg text-lagoon italic tabular-nums">{i + 1}</span>
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ol>
-            </Block>
+          <Block id="payment" title="Payment">
+            <dl className="border-t rule">
+              {payment.map(([k, v]) => (
+                <div key={k} className="grid gap-1 border-b rule py-4 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <dt className="label text-ink">{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p>All transactions are subject to the applicable compliance requirements.</p>
+          </Block>
 
-            <Block id="payment" title="Payment">
-              <dl className="border-t hairline">
-                {payment.map(([k, v]) => (
-                  <div key={k} className="grid gap-1 border-b hairline py-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-                    <dt className="font-display text-xl">{k}</dt>
-                    <dd>{v}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p>All transactions are subject to the applicable compliance requirements.</p>
-            </Block>
-
-            <Block id="enquiries" title="Enquiries and privacy">
-              <p>
-                Listings on this website are sourcing enquiries, not confirmed stock. An enquiry is not an order and is
-                not binding on either side until FAMS GROUP and the customer agree terms in writing.
-              </p>
-              <p>
-                Nothing you type into the quote form is stored on this website. When you send an enquiry by email or
-                WhatsApp, FAMS GROUP keeps your business contact details and requirements to reply and manage your
-                enquiry. For privacy requests, write to{' '}
-                <a className={link} href={`mailto:${company.email}`}>
-                  {company.email}
-                </a>
-                .
-              </p>
-            </Block>
-
-            <Block id="marine-compliance" title="Marine speciality products">
-              <p>
-                Ambergris is a non-food marine product. FAMS GROUP does not offer it for sale or quotation while the
-                legal origin, possession, export, import and transit requirements remain unverified. No availability or
-                trade eligibility is implied.
-              </p>
-              <p>
-                Rules differ by country. The United States, for example, prohibits collecting, keeping and selling
-                ambergris, and Australia does not grant commercial export permits for it. See the{' '}
-                <a className={link} href="https://www.fisheries.noaa.gov/national/permits/protected-species-parts" target="_blank" rel="noreferrer">
-                  U.S. NOAA guidance
-                </a>{' '}
-                and the{' '}
-                <a
-                  className={link}
-                  href="https://www.dcceew.gov.au/environment/marine/marine-species/cetaceans/ambergris"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Australian guidance
-                </a>
-                .
-              </p>
-              <p>
-                Sea cucumber and other regulated species are supplied only with lawful origin and the permits they
-                require, including CITES where applicable.
-              </p>
-            </Block>
-
-            <p className="caption border-t hairline pt-8">
-              {company.legalName}, {company.headOffice}. Registration {company.registration}.
+          <Block id="enquiries" title="Enquiries and privacy">
+            <p>
+              Listings on this website are sourcing enquiries, not confirmed stock. An enquiry is not an order and is not
+              binding on either side until FAMS GROUP and the customer agree terms in writing.
             </p>
-          </div>
+            <p>
+              Nothing you type into the quote form is stored on this website. When you send an enquiry by email or
+              WhatsApp, FAMS GROUP keeps your business contact details and requirements to reply and manage your
+              enquiry. For privacy requests, write to{' '}
+              <a className={link} href={`mailto:${company.email}`}>
+                {company.email}
+              </a>
+              .
+            </p>
+          </Block>
+
+          <Block id="marine-compliance" title="Marine speciality products">
+            <p>
+              Ambergris is a non-food marine product. FAMS GROUP does not offer it for sale or quotation while the legal
+              origin, possession, export, import and transit requirements remain unverified. No availability or trade
+              eligibility is implied.
+            </p>
+            <p>
+              Rules differ by country. The United States, for example, prohibits collecting, keeping and selling
+              ambergris, and Australia does not grant commercial export permits for it. See the{' '}
+              <a className={link} href="https://www.fisheries.noaa.gov/national/permits/protected-species-parts" target="_blank" rel="noreferrer">
+                U.S. NOAA guidance
+              </a>{' '}
+              and the{' '}
+              <a
+                className={link}
+                href="https://www.dcceew.gov.au/environment/marine/marine-species/cetaceans/ambergris"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Australian guidance
+              </a>
+              .
+            </p>
+            <p>
+              Sea cucumber and other regulated species are supplied only with lawful origin and the permits they require,
+              including CITES where applicable.
+            </p>
+          </Block>
+
+          <p className="text-[0.9rem] text-slate">
+            {company.legalName}, {company.headOffice}. Registration {company.registration}.
+          </p>
         </div>
       </div>
     </>

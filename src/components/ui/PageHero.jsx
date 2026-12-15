@@ -1,30 +1,22 @@
 import { useEffect } from 'react'
-import RevealHeading from '@/components/ui/RevealHeading'
 
-// Opening scene for inner pages: lit from the surface by the shared light rays.
+// Opening block for inner pages: a label, the page title, and a short intro.
 export default function PageHero({ title, kicker, children, aside }) {
   useEffect(() => {
     document.title = `${title} | FAMS GROUP`
-    return () => {
-      document.title = 'FAMS GROUP | Seafood sourcing from the Maldives to any port'
-    }
   }, [title])
 
   return (
-    <section className="relative flex min-h-[78svh] items-end pt-36 pb-16 md:pb-24">
-      <div className="mx-auto grid w-full max-w-[90rem] gap-12 px-5 md:px-10 lg:grid-cols-12">
-        <div className="lg:col-span-8">
-          {kicker && <p className="caption mb-6">{kicker}</p>}
-          <RevealHeading as="h1" onLoad delay={0.15} className="text-[clamp(2.8rem,7vw,7rem)]">
-            {title}
-          </RevealHeading>
+    <section className="border-b-4 border-navy">
+      <div className="mx-auto grid max-w-[88rem] gap-8 px-5 pt-16 pb-14 md:px-8 md:pt-24 md:pb-20 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-7">
+          {kicker && <p className="label text-signal">{kicker}</p>}
+          <h1 className="mt-4 text-[clamp(2.4rem,5.4vw,4.6rem)]">{title}</h1>
         </div>
-        {(children || aside) && (
-          <div className="self-end lg:col-span-4">
-            {children && <div className="max-w-[44ch] text-lg text-pearl/75">{children}</div>}
-            {aside}
-          </div>
-        )}
+        <div className="max-w-[52ch] text-[1.1rem] lg:col-span-4 lg:col-start-9">
+          {children}
+          {aside}
+        </div>
       </div>
     </section>
   )

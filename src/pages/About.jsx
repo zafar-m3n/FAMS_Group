@@ -1,8 +1,6 @@
 import PageHero from '@/components/ui/PageHero'
 import Photo from '@/components/ui/Photo'
 import Button from '@/components/ui/Button'
-import RevealHeading from '@/components/ui/RevealHeading'
-import ScrollReveal from '@/components/reactbits/ScrollReveal'
 import { images } from '@/data/images'
 import { company, mailto, whatsappLink } from '@/data/company'
 
@@ -27,24 +25,24 @@ export default function About() {
   return (
     <>
       <PageHero title="Born on the reef" kicker="About FAMS GROUP">
-        <p>
-          A Maldivian seafood company, founded in Malé in 2016. We started in processing and export, and now source
-          and supply seafood between any two countries.
+        <p className="text-slate">
+          A Maldivian seafood company, founded in Malé in 2016. We started in processing and export, and now source and
+          supply seafood between any two countries.
         </p>
       </PageHero>
 
-      <section className="relative pb-32 md:pb-44">
-        <div className="mx-auto grid max-w-[90rem] gap-14 px-5 md:px-10 lg:grid-cols-12">
-          <div className="aspect-[16/11] overflow-hidden rounded-[4px] lg:col-span-7">
+      <section>
+        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center">
+          <div className="aspect-[16/11] overflow-hidden rounded-[3px] lg:col-span-7">
             <Photo image={images.maleHarbour} />
           </div>
-          <div className="space-y-6 self-end text-lg text-pearl/80 lg:col-span-4 lg:col-start-9">
+          <div className="space-y-5 text-[1.1rem] lg:col-span-4 lg:col-start-9">
             <p>
               {company.legalName} is a private limited company, registered in the Republic of Maldives on{' '}
-              {company.established}. Our background is in seafood processing and trade, including dried sea cucumber
-              and fish products.
+              {company.established}. Our background is in seafood processing and trade, including dried sea cucumber and
+              fish products.
             </p>
-            <p>
+            <p className="text-slate">
               Today we focus on international sourcing and wholesale. FAMS GROUP is the only supplier to customers on
               this website: every enquiry, quotation, order and payment is handled by our own team.
             </p>
@@ -52,77 +50,65 @@ export default function About() {
         </div>
       </section>
 
-      <section className="relative border-t hairline py-32 md:py-44">
-        <div className="mx-auto grid max-w-[90rem] gap-20 px-5 md:px-10 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <p className="caption mb-6">Our vision</p>
-            <ScrollReveal
-              textClassName="font-display text-[clamp(1.7rem,2.8vw,2.8rem)] leading-[1.2]"
-              baseOpacity={0.14}
-              baseRotation={0}
-              blurStrength={5}
-              wordAnimationEnd="bottom 60%"
-            >
+      <section className="bg-navy text-white">
+        <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-2">
+          <div className="border-t-2 border-flag pt-6">
+            <p className="label text-flag">Our vision</p>
+            <p className="wide mt-4 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug font-bold">
               To become a recognised global seafood trading company, connecting international markets through reliable
               sourcing and responsible business.
-            </ScrollReveal>
+            </p>
           </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:pt-40">
-            <p className="caption mb-6">Our mission</p>
-            <ScrollReveal
-              textClassName="font-display text-[clamp(1.7rem,2.8vw,2.8rem)] leading-[1.2] italic"
-              baseOpacity={0.14}
-              baseRotation={0}
-              blurStrength={5}
-              wordAnimationEnd="bottom 60%"
-            >
+          <div className="border-t-2 border-white pt-6">
+            <p className="label text-white/70">Our mission</p>
+            <p className="wide mt-4 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug font-bold">
               To make international procurement simpler, build lasting relationships, and put quality, food safety and
               our customers first.
-            </ScrollReveal>
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="relative border-t hairline bg-deep/50 py-32 md:py-44">
-        <div className="mx-auto max-w-[90rem] px-5 md:px-10">
-          <RevealHeading className="text-[clamp(2.3rem,4.6vw,4.6rem)]">What we hold to</RevealHeading>
-          <dl className="mt-16 border-t hairline">
+      <section>
+        <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-24">
+          <h2 className="text-[clamp(2rem,3.6vw,3.2rem)]">What we hold to</h2>
+          <dl className="mt-10 border-t-2 border-ink">
             {values.map(([v, d]) => (
-              <div key={v} className="grid gap-3 border-b hairline py-8 md:grid-cols-12 md:items-baseline md:gap-10">
-                <dt className="font-display text-[clamp(1.9rem,3.2vw,3.1rem)] leading-[1.1] md:col-span-6">{v}</dt>
-                <dd className="max-w-[46ch] text-pearl/70 md:col-span-5 md:col-start-8">{d}</dd>
+              <div key={v} className="grid gap-2 border-b rule py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+                <dt className="wide text-[clamp(1.3rem,2vw,1.7rem)] font-extrabold md:col-span-5">{v}</dt>
+                <dd className="max-w-[56ch] text-slate md:col-span-6 md:col-start-7">{d}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section className="relative border-t hairline py-32 md:py-44">
-        <div className="mx-auto grid max-w-[90rem] gap-20 px-5 md:px-10 lg:grid-cols-12">
+      <section className="bg-mist">
+        <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <RevealHeading className="text-[clamp(2.2rem,4vw,4rem)]">Company details</RevealHeading>
-            <dl className="mt-12 border-t hairline">
+            <h2 className="text-[clamp(1.8rem,3vw,2.6rem)]">Company details</h2>
+            <dl className="mt-8 border-t-2 border-ink">
               {facts.map(([k, v]) => (
-                <div key={k} className="grid gap-1 border-b hairline py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                  <dt className="text-pearl/55">{k}</dt>
+                <div key={k} className="grid gap-1 border-b rule py-3.5 sm:grid-cols-[13rem_1fr] sm:gap-6">
+                  <dt className="label text-slate">{k}</dt>
                   <dd>{v}</dd>
                 </div>
               ))}
             </dl>
           </div>
-          <div className="self-end lg:col-span-5 lg:col-start-8">
-            <RevealHeading className="text-[clamp(2.2rem,4vw,4rem)]">Talk to us</RevealHeading>
-            <p className="mt-6 max-w-[42ch] text-pearl/70">
+          <div className="lg:col-span-5 lg:col-start-8">
+            <h2 className="text-[clamp(1.8rem,3vw,2.6rem)]">Talk to us</h2>
+            <p className="mt-5 max-w-[44ch] text-slate">
               For wholesale orders, availability, prices and shipping, contact FAMS GROUP through our official channels
               only.
             </p>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-wrap gap-3">
               <Button href={mailto('Enquiry for FAMS GROUP')}>Email us</Button>
-              <Button href={whatsappLink()} variant="quiet" target="_blank" rel="noreferrer">
+              <Button href={whatsappLink()} variant="outline" target="_blank" rel="noreferrer">
                 WhatsApp {company.whatsappDisplay}
               </Button>
             </div>
-            <p className="caption mt-6">Our WeChat ID will be published here once confirmed.</p>
+            <p className="mt-5 text-[0.9rem] text-slate">Our WeChat ID will be published here once confirmed.</p>
           </div>
         </div>
       </section>
