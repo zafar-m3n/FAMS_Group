@@ -34,7 +34,7 @@ export default function About() {
       <section>
         <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center">
           <div className="aspect-[16/11] overflow-hidden rounded-[3px] lg:col-span-7">
-            <Photo image={images.maleHarbour} />
+            <Photo image={images.maleHarbour} sizes="(min-width: 1024px) 58vw, 100vw" />
           </div>
           <div className="space-y-5 text-[1.1rem] lg:col-span-4 lg:col-start-9">
             <p>

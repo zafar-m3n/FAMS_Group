@@ -1,46 +1,25 @@
-// Image slots. Each one is a placeholder until a real photo is dropped into
-// public/images/<file>. Keywords are search terms for Freepik / Magnific.
+// Licensed stock photography, stored in src/assets/images at two widths so
+// the browser picks the smaller file on phones and the sharper one on
+// high-density screens.
+import reefGrouper800 from '@/assets/images/reef-grouper-800.webp'
+import reefGrouper1600 from '@/assets/images/reef-grouper-1600.webp'
+import seaCucumber800 from '@/assets/images/sea-cucumber-800.webp'
+import seaCucumber1600 from '@/assets/images/sea-cucumber-1600.webp'
+import maleHarbour800 from '@/assets/images/male-harbour-800.webp'
+import maleHarbour1600 from '@/assets/images/male-harbour-1600.webp'
+import catch800 from '@/assets/images/catch-800.webp'
+import catch1600 from '@/assets/images/catch-1600.webp'
+
+const photo = (small, large, alt, position = 'center') => ({
+  src: small,
+  srcSet: `${small} 800w, ${large} 1600w`,
+  alt,
+  position,
+})
+
 export const images = {
-  heroSurface: {
-    file: 'hero-surface.webp',
-    alt: 'Turquoise Maldivian lagoon seen from just below the surface',
-    keywords: 'maldives lagoon underwater surface light rays, turquoise shallow water, split level',
-  },
-  reefGrouper: {
-    file: 'reef-grouper.webp',
-    alt: 'Coral grouper on a Maldivian reef',
-    keywords: 'coral grouper reef maldives underwater, plectropomus, red grouper close up',
-  },
-  seaCucumber: {
-    file: 'sea-cucumber.webp',
-    alt: 'Dried sea cucumber laid out on drying racks',
-    keywords: 'dried sea cucumber drying racks, beche de mer, trepang close up',
-  },
-  catFish: { file: 'cat-fish.webp', alt: 'Whole tuna on ice', keywords: 'whole yellowfin tuna on ice fish market' },
-  catCrustaceans: { file: 'cat-crustaceans.webp', alt: 'Spiny lobster and prawns', keywords: 'spiny lobster tiger prawns on ice' },
-  catCephalopods: { file: 'cat-cephalopods.webp', alt: 'Fresh squid and octopus', keywords: 'fresh squid octopus seafood market' },
-  catShellfish: { file: 'cat-shellfish.webp', alt: 'Oysters and scallops', keywords: 'oysters scallops mussels on ice' },
-  catProcessed: { file: 'cat-processed.webp', alt: 'Frozen fish fillets in blocks', keywords: 'frozen fish fillets blocks cold storage seafood processing' },
-  catOther: { file: 'cat-other.webp', alt: 'Fish roe and specialty seafood', keywords: 'salmon roe caviar sea urchin specialty seafood' },
-  catMarine: { file: 'cat-marine.webp', alt: 'Edible seaweed', keywords: 'nori wakame edible seaweed dried' },
-  deepOcean: {
-    file: 'deep-ocean.webp',
-    alt: 'Deep blue open ocean',
-    keywords: 'deep blue ocean underwater dark gradient, open sea depth',
-  },
-  maleHarbour: {
-    file: 'male-harbour.webp',
-    alt: 'Fishing boats moored in Malé harbour',
-    keywords: 'male maldives harbour fishing dhoni boats, maldivian fishing boat',
-  },
-  catch: {
-    file: 'catch.webp',
-    alt: 'Fresh catch being unloaded at a fish landing site',
-    keywords: 'fishermen unloading fresh tuna catch harbour, fish landing dock',
-  },
-  port: {
-    file: 'port.webp',
-    alt: 'Reefer containers on a cargo ship at a port at dusk',
-    keywords: 'refrigerated reefer containers cargo ship port dusk, container terminal',
-  },
+  reefGrouper: photo(reefGrouper800, reefGrouper1600, 'Spotted red grouper over a coral reef', '42% 55%'),
+  seaCucumber: photo(seaCucumber800, seaCucumber1600, 'Two dried sea cucumbers'),
+  maleHarbour: photo(maleHarbour800, maleHarbour1600, 'Aerial view of Malé and the airport island across the lagoon'),
+  catch: photo(catch800, catch1600, 'Fresh tuna for sale at the fish market in Malé', '30% center'),
 }

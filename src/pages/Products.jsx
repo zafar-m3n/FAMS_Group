@@ -220,7 +220,7 @@ export default function Products() {
               </dl>
             </div>
             <div className="aspect-[4/5] overflow-hidden rounded-[3px] lg:col-span-5">
-              <Photo image={images.seaCucumber} />
+              <Photo image={images.seaCucumber} sizes="(min-width: 1024px) 42vw, 100vw" />
             </div>
           </div>
 

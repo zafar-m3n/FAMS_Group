@@ -61,7 +61,7 @@ export default function Partners() {
             </p>
           </div>
           <div className="aspect-[4/5] overflow-hidden rounded-[3px] lg:col-span-5 lg:col-start-8">
-            <Photo image={images.catch} />
+            <Photo image={images.catch} sizes="(min-width: 1024px) 42vw, 100vw" />
           </div>
         </div>
       </section>
