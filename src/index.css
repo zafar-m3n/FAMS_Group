@@ -1,0 +1,105 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Bodoni Moda', 'Didot', 'Times New Roman', serif;
+  --font-sans: 'Geist', system-ui, sans-serif;
+
+  --color-abyss: #030b17;
+  --color-deep: #06182e;
+  --color-ocean: #0a2a4a;
+  --color-current: #0e3a5e;
+  --color-navy: #073b82;
+  --color-lagoon: #9fd8e0;
+  --color-pearl: #eaf2f2;
+  --color-kelp: #1e9e62;
+  --color-signal: #c92532;
+
+  --ease-tide: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes descend {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    background: var(--color-abyss);
+  }
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  body {
+    @apply font-sans text-pearl;
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    font-weight: 350;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lagoon);
+    outline-offset: 4px;
+  }
+  ::selection {
+    background: var(--color-lagoon);
+    color: var(--color-abyss);
+  }
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+  select option {
+    background: var(--color-deep);
+    color: var(--color-pearl);
+  }
+}
+
+@layer components {
+  /* Small, quiet caption type used for metadata and notes. */
+  .caption {
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: color-mix(in oklab, var(--color-pearl) 55%, transparent);
+  }
+  .hairline {
+    border-color: color-mix(in oklab, var(--color-pearl) 14%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Masked line reveals: room for ascenders and descenders without changing the layout. */
+.reveal > * {
+  margin-block: -0.08em -0.2em;
+}
