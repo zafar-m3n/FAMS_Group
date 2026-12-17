@@ -10,7 +10,12 @@ export default function SmoothScroll({ children }) {
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const instance = new Lenis({ duration: 0.9, autoRaf: true })
+    const instance = new Lenis({
+      duration: 0.9,
+      autoRaf: true,
+      // Let menus and lists with their own scrollbars scroll themselves.
+      prevent: (node) => !!node.closest?.('[role="listbox"], [data-lenis-prevent]'),
+    })
     setLenis(instance)
     if (import.meta.env.DEV) window.__lenis = instance
     return () => {

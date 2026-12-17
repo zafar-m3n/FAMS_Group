@@ -1,82 +1,76 @@
+import { Icon } from '@iconify/react'
 import PageHero from '@/components/ui/PageHero'
 import Photo from '@/components/ui/Photo'
 import Button from '@/components/ui/Button'
 import { images } from '@/data/images'
 import { company, mailto, whatsappLink } from '@/data/company'
-
-const values = [
-  ['Integrity', 'One point of contact and clear terms, from the first enquiry to the final payment.'],
-  ['Quality', 'Products are checked against species, grade, packaging and food-safety requirements before supply.'],
-  ['Reliability', 'We quote only what can be sourced and shipped legally, on the schedule we agree.'],
-  ['Professionalism', 'Every enquiry is answered by the company itself, never passed on to a third party.'],
-  ['Sustainability', 'Lawful origin and the permits a product needs come first, wherever it is caught.'],
-]
-
-const facts = [
-  ['Registered company', company.legalName],
-  ['Registration number', company.registration],
-  ['Established', company.established],
-  ['Head office', company.headOffice],
-  ['Managing director', company.managingDirector],
-  ['Business', 'International seafood trading and wholesale supply'],
-]
+import { useT } from '@/i18n'
 
 export default function About() {
+  const t = useT()
+  const facts = [
+    [t('company.legalName'), <span dir="ltr">{company.legalName}</span>],
+    [t('company.registration'), <span dir="ltr">{company.registration}</span>],
+    [t('company.established'), <span dir="ltr">{company.established}</span>],
+    [t('company.headOfficeLabel'), t('company.headOfficeValue')],
+    [t('company.director'), <span dir="ltr">{company.managingDirector}</span>],
+    [t('about.business'), t('about.businessValue')],
+  ]
+
   return (
     <>
-      <PageHero title="Born on the reef" kicker="About FAMS GROUP">
-        <p className="text-slate">
-          A Maldivian seafood company, founded in Malé in 2016. We started in processing and export, and now source and
-          supply seafood between any two countries.
-        </p>
+      <PageHero title={t('about.title')} kicker={t('about.kicker')}>
+        <p>{t('about.lead')}</p>
       </PageHero>
 
       <section>
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12 lg:items-center">
-          <div className="aspect-[16/11] overflow-hidden rounded-[3px] lg:col-span-7">
-            <Photo image={images.maleHarbour} sizes="(min-width: 1024px) 58vw, 100vw" />
+        <div className="mx-auto grid max-w-[88rem] gap-10 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12 lg:items-center">
+          <div className="aspect-[16/11] overflow-hidden rounded-[4px] lg:col-span-7">
+            <Photo image={images.port} sizes="(min-width: 1024px) 58vw, 100vw" />
           </div>
           <div className="space-y-5 text-[1.1rem] lg:col-span-4 lg:col-start-9">
-            <p>
-              {company.legalName} is a private limited company, registered in the Republic of Maldives on{' '}
-              {company.established}. Our background is in seafood processing and trade, including dried sea cucumber and
-              fish products.
-            </p>
-            <p className="text-slate">
-              Today we focus on international sourcing and wholesale. FAMS GROUP is the only supplier to customers on
-              this website: every enquiry, quotation, order and payment is handled by our own team.
-            </p>
+            <p>{t('about.p1')}</p>
+            <p className="text-slate">{t('about.p2')}</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-mist">
+        <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-8 md:py-20">
+          <h2 className="text-[clamp(1.8rem,3.2vw,2.7rem)]">{t('about.servicesTitle')}</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {t('about.services').map((s, i) => (
+              <article key={s.title} className="rounded-[4px] bg-white p-6 shadow-[0_0_0_1px_rgba(3,27,66,0.08)] md:p-8">
+                <span className="narrow text-[2.4rem] leading-none font-extrabold text-gold">0{i + 1}</span>
+                <h3 className="mt-3 text-[1.5rem]">{s.title}</h3>
+                <p className="mt-2 text-slate">{s.body}</p>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="bg-navy text-white">
-        <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-2">
-          <div className="border-t-2 border-flag pt-6">
-            <p className="label text-flag">Our vision</p>
-            <p className="wide mt-4 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug font-bold">
-              To become a recognised global seafood trading company, connecting international markets through reliable
-              sourcing and responsible business.
-            </p>
+        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-2">
+          <div className="border-t-2 border-gold pt-6">
+            <p className="label text-goldlight">{t('about.visionLabel')}</p>
+            <p className="wide mt-4 text-[clamp(1.3rem,2.2vw,1.8rem)] leading-snug font-bold">{t('about.vision')}</p>
           </div>
           <div className="border-t-2 border-white pt-6">
-            <p className="label text-white/70">Our mission</p>
-            <p className="wide mt-4 text-[clamp(1.4rem,2.2vw,1.9rem)] leading-snug font-bold">
-              To make international procurement simpler, build lasting relationships, and put quality, food safety and
-              our customers first.
-            </p>
+            <p className="label text-white/70">{t('about.missionLabel')}</p>
+            <p className="wide mt-4 text-[clamp(1.3rem,2.2vw,1.8rem)] leading-snug font-bold">{t('about.mission')}</p>
           </div>
         </div>
       </section>
 
       <section>
-        <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-24">
-          <h2 className="text-[clamp(2rem,3.6vw,3.2rem)]">What we hold to</h2>
+        <div className="mx-auto max-w-[88rem] px-5 py-14 md:px-8 md:py-20">
+          <h2 className="text-[clamp(1.8rem,3.2vw,2.7rem)]">{t('about.valuesTitle')}</h2>
           <dl className="mt-10 border-t-2 border-ink">
-            {values.map(([v, d]) => (
-              <div key={v} className="grid gap-2 border-b rule py-6 md:grid-cols-12 md:items-baseline md:gap-8">
-                <dt className="wide text-[clamp(1.3rem,2vw,1.7rem)] font-extrabold md:col-span-5">{v}</dt>
-                <dd className="max-w-[56ch] text-slate md:col-span-6 md:col-start-7">{d}</dd>
+            {t('about.values').map((v) => (
+              <div key={v.title} className="grid gap-2 border-b rule py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+                <dt className="wide text-[clamp(1.25rem,2vw,1.6rem)] font-extrabold md:col-span-5">{v.title}</dt>
+                <dd className="max-w-[56ch] text-slate md:col-span-6 md:col-start-7">{v.body}</dd>
               </div>
             ))}
           </dl>
@@ -84,9 +78,9 @@ export default function About() {
       </section>
 
       <section className="bg-mist">
-        <div className="mx-auto grid max-w-[88rem] gap-14 px-5 py-20 md:px-8 md:py-24 lg:grid-cols-12">
+        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-14 md:px-8 md:py-20 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 className="text-[clamp(1.8rem,3vw,2.6rem)]">Company details</h2>
+            <h2 className="text-[clamp(1.7rem,3vw,2.5rem)]">{t('about.detailsTitle')}</h2>
             <dl className="mt-8 border-t-2 border-ink">
               {facts.map(([k, v]) => (
                 <div key={k} className="grid gap-1 border-b rule py-3.5 sm:grid-cols-[13rem_1fr] sm:gap-6">
@@ -97,18 +91,18 @@ export default function About() {
             </dl>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <h2 className="text-[clamp(1.8rem,3vw,2.6rem)]">Talk to us</h2>
-            <p className="mt-5 max-w-[44ch] text-slate">
-              For wholesale orders, availability, prices and shipping, contact FAMS GROUP through our official channels
-              only.
-            </p>
+            <h2 className="text-[clamp(1.7rem,3vw,2.5rem)]">{t('about.talkTitle')}</h2>
+            <p className="mt-5 max-w-[44ch] text-slate">{t('about.talkLead')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={mailto('Enquiry for FAMS GROUP')}>Email us</Button>
+              <Button href={mailto(`Enquiry for ${company.fullName}`)}>
+                <Icon icon="ph:envelope-simple-bold" width="18" aria-hidden="true" />
+                {t('about.emailUs')}
+              </Button>
               <Button href={whatsappLink()} variant="outline" target="_blank" rel="noreferrer">
-                WhatsApp {company.whatsappDisplay}
+                <Icon icon="ph:whatsapp-logo-bold" width="18" aria-hidden="true" />
+                <span dir="ltr">{company.whatsappDisplay}</span>
               </Button>
             </div>
-            <p className="mt-5 text-[0.9rem] text-slate">Our WeChat ID will be published here once confirmed.</p>
           </div>
         </div>
       </section>

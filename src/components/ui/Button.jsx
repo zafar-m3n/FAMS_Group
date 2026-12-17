@@ -5,9 +5,9 @@ const base =
 
 const styles = {
   primary: 'bg-navy text-white hover:bg-deepnavy',
-  signal: 'bg-signal text-white hover:bg-[#a91d29]',
+  gold: 'bg-gold text-ink hover:bg-goldlight',
   outline: 'border-2 border-ink text-ink hover:bg-ink hover:text-white',
-  light: 'bg-white text-ink hover:bg-flag',
+  light: 'bg-white text-ink hover:bg-goldlight',
   ghost: 'border-2 border-white/60 text-white hover:border-white hover:bg-white/10',
 }
 

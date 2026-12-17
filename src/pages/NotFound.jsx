@@ -1,14 +1,18 @@
 import PageHero from '@/components/ui/PageHero'
 import Button from '@/components/ui/Button'
+import { useT } from '@/i18n'
 
 export default function NotFound() {
+  const t = useT()
   return (
-    <PageHero title="Lost at sea" kicker="Page not found">
-      <p className="text-slate">This page doesn’t exist or has moved. Head back to the homepage, or browse the catalogue.</p>
+    <PageHero title={t('notFound.title')} kicker={t('notFound.kicker')}>
+      <p>{t('notFound.lead')}</p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <Button to="/" variant="light">Back to the homepage</Button>
+        <Button to="/" variant="light">
+          {t('notFound.home')}
+        </Button>
         <Button to="/products" variant="ghost">
-          Browse products
+          {t('nav.products')}
         </Button>
       </div>
     </PageHero>

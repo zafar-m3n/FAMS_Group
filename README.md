@@ -1,32 +1,37 @@
-# FAMS GROUP
+# Lojayn Global Seafood Trading
 
-**FAMS GROUP OF INDUSTRIES PVT LTD** is a Maldivian private limited company, established in Malé on 26 June 2016 (registration no. C-0639/2016).
+**Lojayn Global Seafood Trading** connects seafood suppliers and buyers around the world. Lojayn is the one trading partner both sides deal with: it manages the commercial relationship and agrees the terms of every transaction.
 
-The company began in seafood processing, import and export, including dried sea cucumber and fish products. Today it focuses on international seafood sourcing and wholesale supply under the name **Ocean Gateway**: live, fresh, chilled, frozen, dried and processed seafood, from any country to any country.
+The company is registered as FAMS GROUP OF INDUSTRIES PVT LTD (Malé, Maldives, registration no. C-0639/2016), with a background in seafood processing and export.
 
-## What FAMS GROUP offers
+## What Lojayn does
 
-- **Global sourcing.** More than 300 seafood products across fish, crustaceans, cephalopods, shellfish, processed seafood, specialty products and marine products.
-- **Maldivian collections.** Live Maldivian grouper and Maldivian dried sea cucumber, listed under its English and Chinese trade names.
-- **Direct trade.** FAMS GROUP is the only commercial point of contact for every enquiry, quotation, order and payment.
-- **Supply partnerships.** Producers, processors, wholesalers and exporters worldwide can propose their products for the FAMS catalogue.
+- **Sourcing and supply.** Lojayn sources, supplies and sells seafood to international customers, from any origin to their port: live, fresh, chilled, frozen, dried and processed.
+- **Selling for suppliers.** Producers, processors and exporters anywhere in the world can submit their products, and Lojayn markets them to its existing customer network.
 
-Every enquiry is checked for availability at origin, the trade laws of both countries, permits and logistics. Business goes ahead only on mutually agreed terms.
+## The website
 
-## Vision
+- **Catalogue.** More than 300 products in nine categories, with photos and specifications, searchable and filterable by category and form.
+- **Request a quote.** Product, quantity, destination and contact details in three steps, sent to the trading desk by email or WhatsApp.
+- **Submit your products.** A dedicated form for international suppliers, with products, certificates and export markets.
+- **How we work.** How suppliers are verified, how enquiries are handled and how transactions are managed.
+- **Languages.** English, Arabic (right to left), Chinese, French, Spanish and Russian. Product names stay in English.
 
-To become a recognised global seafood trading company, connecting international markets through reliable sourcing and responsible business.
+Nothing is ordered or paid for on the website. Every enquiry is checked for availability at origin, the trade laws of both countries, permits and logistics, and business goes ahead only on terms agreed in writing.
 
-## Mission
+## Development
 
-To make international procurement simpler, build long-term commercial relationships, and put product quality, food safety and customer requirements first.
+```bash
+npm install
+npm run dev     # http://localhost:5173
+npm run build
+```
 
-## Values
-
-Integrity, quality, reliability, professionalism and sustainability.
+Built with Vite, React and Tailwind CSS. Translations live in `src/i18n/`, company details in `src/data/company.js` and the catalogue in `src/data/`.
 
 ## Contact
 
-- Email: famsgroupofindustries@gmail.com
+- Website: https://lojaynglobal.com
+- Email: info@lojaynglobal.com
 - WhatsApp: +960 777 6907
 - Head office: Malé, Republic of Maldives

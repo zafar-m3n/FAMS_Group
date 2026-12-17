@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import SmoothScroll, { useLenis } from '@/components/layout/SmoothScroll'
+import { useT } from '@/i18n'
 
 function RouteScroll() {
   const { pathname, hash } = useLocation()
@@ -36,14 +37,15 @@ function RouteScroll() {
 }
 
 export default function Layout() {
+  const t = useT()
   return (
     <SmoothScroll>
       <RouteScroll />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[80] focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[80] focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
-        Skip to content
+        {t('nav.skip')}
       </a>
       <Header />
       <main id="main" className="pt-[4.5rem]">

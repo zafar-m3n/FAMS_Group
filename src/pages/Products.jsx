@@ -3,106 +3,122 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Icon } from '@iconify/react'
 import PageHero from '@/components/ui/PageHero'
 import Photo from '@/components/ui/Photo'
-import AddToEnquiry from '@/components/ui/AddToEnquiry'
-import EnquiryBar from '@/components/ui/EnquiryBar'
-import { inputClass } from '@/components/ui/Form'
-import { products, families, collections } from '@/data/catalogue'
-import { images } from '@/data/images'
+import ProductCard from '@/components/ui/ProductCard'
+import QuoteBar from '@/components/ui/QuoteBar'
+import { Dropdown, inputClass } from '@/components/ui/Form'
+import { products, categories, categoryBySlug, FORMS } from '@/data/catalogue'
+import { useI18n } from '@/i18n'
 
-const PAGE = 40
-const FILTERS = ['All', 'Maldivian grouper', 'Dried sea cucumber', ...families.map((f) => f.name)]
-
-// "Dried Sea Cucumber — Curry Fish (L) / 大黄玉" -> { trade, size, chinese }
-function parseCucumber(name) {
-  const m = name.match(/—\s*(.+?)(?:\s*\((L|M|S)\))?\s*\/\s*(.+)$/)
-  const sizes = { L: 'Large', M: 'Medium', S: 'Small' }
-  return m ? { trade: m[1], size: m[2] ? sizes[m[2]] : 'Not specified', chinese: m[3] } : { trade: name, size: '', chinese: '' }
-}
-
-function ProductRow({ p }) {
-  return (
-    <li className="grid gap-x-8 gap-y-2 border-b rule py-5 md:grid-cols-12 md:items-center">
-      <div className="md:col-span-4">
-        <h3 className="!font-bold !tracking-normal text-[1.15rem] leading-snug" style={{ fontStretch: '110%' }}>
-          {p.name}
-        </h3>
-        <p className="label mt-1 !text-[0.85rem] text-navy">{p.category}</p>
-      </div>
-      <p className="max-w-[60ch] text-[0.95rem] text-slate md:col-span-6">{p.description}</p>
-      <div className="md:col-span-2 md:text-right">
-        <AddToEnquiry id={p.id} name={p.name} />
-      </div>
-    </li>
-  )
-}
+const PAGE = 24
 
 export default function Products() {
+  const { t } = useI18n()
   const [params, setParams] = useSearchParams()
-  const family = FILTERS.includes(params.get('family')) ? params.get('family') : 'All'
+  const category = categoryBySlug[params.get('category')] ? params.get('category') : ''
+  const form = FORMS.includes(params.get('form')) ? params.get('form') : ''
   const [query, setQuery] = useState(() => params.get('q') || '')
   const [limit, setLimit] = useState(PAGE)
 
-  useEffect(() => setLimit(PAGE), [family, query])
+  useEffect(() => setLimit(PAGE), [category, form, query])
+
+  const setParam = (key, value) => {
+    const next = new URLSearchParams(params)
+    if (value) next.set(key, value)
+    else next.delete(key)
+    setParams(next, { replace: true })
+  }
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase()
     return products.filter(
       (p) =>
-        (family === 'All' || p.category === family) &&
-        (!q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)),
+        (!category || p.slug === category) &&
+        (!form || p.forms.includes(form)) &&
+        (!q || p.name.toLowerCase().includes(q) || (p.species || '').toLowerCase().includes(q) || (p.detail || '').toLowerCase().includes(q)),
     )
-  }, [family, query])
+  }, [category, form, query])
 
-  const setFamily = (f) => {
-    const next = new URLSearchParams(params)
-    if (f === 'All') next.delete('family')
-    else next.set('family', f)
-    setParams(next, { replace: true })
-  }
+  const browsing = !category && !form && !query.trim()
+  const current = categoryBySlug[category]
+
+  const formOptions = [{ value: '', label: t('catalogue.anyForm') }, ...FORMS.map((f) => ({ value: f, label: t(`forms.${f}`) }))]
 
   return (
     <>
-      <PageHero title="The catalogue" kicker={`${products.length} products, sourced from any country`}>
-        <p className="text-slate">
-          From live Maldivian grouper to marine collagen. Add what you need to an enquiry and FAMS GROUP comes back with
-          availability, origin options and a price.
-        </p>
+      <PageHero
+        title={current ? t(`categories.${category}.name`) : t('catalogue.title')}
+        docTitle={current ? t(`categories.${category}.name`) : t('catalogue.title')}
+        kicker={t('catalogue.kicker', { count: products.length })}
+      >
+        <p>{current ? t(`categories.${category}.line`) : t('catalogue.lead')}</p>
       </PageHero>
 
-      <section id="catalogue" className="scroll-mt-[4.5rem] pb-24">
-        <div className="sticky top-[4.5rem] z-30 border-b rule bg-harbour/95 backdrop-blur">
-          <div className="mx-auto max-w-[88rem] px-5 pt-5 md:px-8">
-            <label className="relative block">
-              <span className="sr-only">Search products</span>
-              <Icon
-                icon="ph:magnifying-glass-bold"
-                width="20"
-                className="absolute top-1/2 left-4 -translate-y-1/2 text-slate"
-                aria-hidden="true"
+      {browsing && (
+        <section aria-labelledby="cats" className="mx-auto max-w-[88rem] px-5 pt-12 md:px-8 md:pt-16">
+          <h2 id="cats" className="text-[clamp(1.5rem,2.4vw,2rem)]">
+            {t('catalogue.categoriesTitle')}
+          </h2>
+          <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 xl:grid-cols-5">
+            {categories.map((c) => (
+              <li key={c.slug}>
+                <button
+                  type="button"
+                  onClick={() => setParam('category', c.slug)}
+                  className="group flex w-full flex-col overflow-hidden rounded-[4px] bg-white text-start shadow-[0_0_0_1px_rgba(3,27,66,0.08)] transition-shadow hover:shadow-[0_0_0_1px_rgba(3,27,66,0.18),0_14px_30px_-18px_rgba(3,27,66,0.45)]"
+                >
+                  <span className="block aspect-[4/3] w-full overflow-hidden">
+                    <Photo image={c.image} sizes="(min-width: 1280px) 18vw, (min-width: 768px) 30vw, 50vw" className="transition-transform duration-500 group-hover:scale-[1.04]" />
+                  </span>
+                  <span className="flex items-baseline justify-between gap-2 p-3 md:p-4">
+                    <span className="text-[1rem] leading-tight font-bold md:text-[1.08rem]" style={{ fontStretch: '108%' }}>
+                      {t(`categories.${c.slug}.name`)}
+                    </span>
+                    <span className="label muted shrink-0 tabular-nums">{c.count}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="catalogue" className="scroll-mt-[4.5rem] pt-10 pb-28">
+        <div className="sticky top-[4.5rem] z-30 border-y rule bg-harbour/95 backdrop-blur">
+          <div className="mx-auto max-w-[88rem] px-5 py-3 md:px-8">
+            <div className="flex gap-3">
+              <label className="relative block flex-1">
+                <span className="sr-only">{t('catalogue.searchLabel')}</span>
+                <Icon icon="ph:magnifying-glass-bold" width="20" className="absolute top-1/2 start-4 -translate-y-1/2 text-slate" aria-hidden="true" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder={t('catalogue.searchPlaceholder')}
+                  className={inputClass('light', 'ps-12 text-[1rem]')}
+                />
+              </label>
+              <Dropdown
+                className="w-36 shrink-0 sm:w-48"
+                aria-label={t('catalogue.filterForm')}
+                options={formOptions}
+                value={form}
+                onChange={(v) => setParam('form', v)}
+                searchable={false}
               />
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search by name or species: yellowfin, Epinephelus, squid rings"
-                className={inputClass('light', 'pl-12 text-[1.05rem]')}
-              />
-            </label>
-            <div className="relative -mx-5 mt-3 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label="Filter by family">
-              <div className="flex gap-6 whitespace-nowrap">
-                {FILTERS.map((f) => (
+            </div>
+            <div className="scrollbar-none -mx-5 mt-3 overflow-x-auto px-5 md:mx-0 md:px-0" role="group" aria-label={t('catalogue.filterCategory')}>
+              <div className="flex gap-2 whitespace-nowrap">
+                {[{ slug: '', label: t('catalogue.all') }, ...categories.map((c) => ({ slug: c.slug, label: t(`categories.${c.slug}.name`) }))].map((c) => (
                   <button
-                    key={f}
+                    key={c.slug || 'all'}
                     type="button"
-                    onClick={() => setFamily(f)}
-                    aria-pressed={family === f}
-                    className={`label relative py-3 !text-[0.98rem] transition-colors ${
-                      family === f
-                        ? 'text-navy after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-signal'
-                        : 'text-slate hover:text-ink'
+                    onClick={() => setParam('category', c.slug)}
+                    aria-pressed={category === c.slug}
+                    className={`label rounded-full border-[1.5px] px-3.5 py-1.5 !text-[0.92rem] transition-colors ${
+                      category === c.slug ? 'border-navy bg-navy text-white' : 'border-ink/20 bg-white text-ink hover:border-ink/50'
                     }`}
                   >
-                    {f}
+                    {c.label}
                   </button>
                 ))}
               </div>
@@ -111,28 +127,64 @@ export default function Products() {
         </div>
 
         <div className="mx-auto max-w-[88rem] px-5 md:px-8">
-          <p className="label muted mt-8 mb-2" aria-live="polite">
-            {results.length === products.length
-              ? `Showing all ${products.length} products`
-              : `${results.length} ${results.length === 1 ? 'product' : 'products'} found`}
-          </p>
+          {current && (
+            <div className="mt-8 grid overflow-hidden rounded-[4px] bg-white shadow-[0_0_0_1px_rgba(3,27,66,0.08)] md:grid-cols-[minmax(0,2fr)_3fr]">
+              <div className="aspect-[16/9] md:aspect-auto">
+                <Photo image={current.image} sizes="(min-width: 768px) 40vw, 100vw" />
+              </div>
+              <dl className="grid content-center gap-4 p-5 text-[0.98rem] md:p-8">
+                <div>
+                  <dt className="label text-slate">{t('product.forms')}</dt>
+                  <dd className="mt-1">{current.forms.map((f) => t(`forms.${f}`)).join(', ')}</dd>
+                </div>
+                <div>
+                  <dt className="label text-slate">{t('product.packing')}</dt>
+                  <dd className="mt-1">{t(`categories.${category}.packing`)}</dd>
+                </div>
+                <div>
+                  <dt className="label text-slate">{t('product.origin')}</dt>
+                  <dd className="mt-1">{t('product.originAny')}</dd>
+                </div>
+              </dl>
+            </div>
+          )}
+
+          <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p className="label muted" aria-live="polite">
+              {browsing
+                ? t('catalogue.showing', { shown: Math.min(limit, results.length), count: results.length })
+                : results.length === 1
+                  ? t('catalogue.foundOne')
+                  : t('catalogue.found', { count: results.length })}
+            </p>
+            {!browsing && (
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('')
+                  setParams({}, { replace: true })
+                }}
+                className="label inline-flex items-center gap-1.5 !text-[0.95rem] text-navy hover:text-ocean"
+              >
+                <Icon icon="ph:x-bold" width="14" aria-hidden="true" />
+                {t('catalogue.clear')}
+              </button>
+            )}
+          </div>
 
           {results.length ? (
-            <ul className="border-t-2 border-ink">
+            <ul className="grid gap-3 md:grid-cols-3 md:gap-5 xl:grid-cols-4">
               {results.slice(0, limit).map((p) => (
-                <ProductRow key={p.id} p={p} />
+                <ProductCard key={p.id} p={p} />
               ))}
             </ul>
           ) : (
-            <div className="mt-10 max-w-[52ch] border-t-2 border-ink pt-8">
-              <h3 className="text-[1.8rem]">Not in the catalogue?</h3>
-              <p className="mt-4 text-slate">
-                Nothing matches “{query}”. We source products outside this list too: describe what you need in a quote
-                request and we will look for it.
-              </p>
+            <div className="mt-6 max-w-[52ch] border-t-2 border-ink pt-8">
+              <h3 className="text-[1.8rem]">{t('catalogue.notFoundTitle')}</h3>
+              <p className="mt-4 text-slate">{t('catalogue.notFound')}</p>
               <Link to="/quote" className="label mt-5 inline-flex items-center gap-2 !text-[1rem] text-navy">
-                Request a custom product
-                <Icon icon="ph:arrow-right-bold" width="16" aria-hidden="true" />
+                {t('catalogue.custom')}
+                <Icon icon="ph:arrow-right-bold" width="16" className="flip" aria-hidden="true" />
               </Link>
             </div>
           )}
@@ -144,127 +196,16 @@ export default function Products() {
                 onClick={() => setLimit((l) => l + PAGE * 2)}
                 className="label rounded-[3px] border-2 border-ink px-6 py-3 !text-[1rem] hover:bg-ink hover:text-white"
               >
-                Show more, {results.length - limit} remaining
+                {t('catalogue.more')} ({results.length - limit})
               </button>
             </div>
           )}
 
-          <p className="mt-12 max-w-[75ch] text-[0.9rem] text-slate">
-            Listings are sourcing enquiries, not confirmed stock. Every product is subject to availability at origin,
-            the trade laws of both countries, permits and mutually agreed terms.
-          </p>
+          <p className="mt-12 max-w-[75ch] text-[0.9rem] text-slate">{t('catalogue.note')}</p>
         </div>
       </section>
 
-      <section id="grouper" className="scroll-mt-[4.5rem] bg-navy text-white">
-        <div className="mx-auto grid max-w-[88rem] gap-12 px-5 py-20 md:px-8 md:py-28 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <p className="label text-flag">Maldivian collection</p>
-              <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)]">Live grouper</h2>
-              <p className="mt-5 max-w-[42ch] text-white/80">
-                From Maldivian reefs. Species, sizes, seasonal supply, export eligibility and shipping terms are
-                confirmed for each enquiry.
-              </p>
-              <div className="mt-8 aspect-[4/3] overflow-hidden rounded-[3px]">
-                <Photo image={images.reefGrouper} tone="dark" />
-              </div>
-            </div>
-          </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <ul className="border-t-2 border-white">
-              {collections.grouper.map((p) => (
-                <li key={p.id} className="flex items-center justify-between gap-6 border-b rule-light py-4">
-                  <div>
-                    <p className="text-[1.1rem] font-bold">{p.name.replace('Maldivian ', '')}</p>
-                    <p className="mt-0.5 text-[0.9rem] text-white/65 italic">{p.description}</p>
-                  </div>
-                  <AddToEnquiry id={p.id} name={p.name} compact tone="dark" />
-                </li>
-              ))}
-            </ul>
-            <p className="mt-6 text-[0.9rem] text-white/60">
-              Species names follow the company’s grouper report. Identification is confirmed before supply; market
-              names vary by country.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="sea-cucumber" className="scroll-mt-[4.5rem]">
-        <div className="mx-auto max-w-[88rem] px-5 py-20 md:px-8 md:py-28">
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <p className="label text-signal">Maldivian collection</p>
-              <h2 className="mt-3 text-[clamp(2rem,3.6vw,3.2rem)]">Dried sea cucumber</h2>
-              <p className="mt-2 text-[1.4rem] font-semibold text-navy" lang="zh-Hans">
-                马尔代夫干海参
-              </p>
-              <p className="mt-6 max-w-[52ch] text-slate">
-                Nine trade names in up to three sizes, packed in 500 g pouches, window boxes or glass jars. For
-                wholesale, retail packs or destination-specific requirements, ask for a quotation.
-              </p>
-              <dl className="mt-8 grid max-w-xl grid-cols-[auto_1fr] border-t-2 border-ink text-[0.98rem]">
-                {[
-                  ['Origin', 'Republic of Maldives'],
-                  ['Condition', 'Dried'],
-                  ['Packaging', '500 g pouch, window boxes, jars'],
-                  ['Size, grade, MOQ', 'On request'],
-                  ['Price', 'On request'],
-                ].map(([k, v]) => (
-                  <div key={k} className="contents">
-                    <dt className="label border-b rule py-3 pr-10 text-slate">{k}</dt>
-                    <dd className="border-b rule py-3">{v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-            <div className="aspect-[4/5] overflow-hidden rounded-[3px] lg:col-span-5">
-              <Photo image={images.seaCucumber} sizes="(min-width: 1024px) 42vw, 100vw" />
-            </div>
-          </div>
-
-          <div className="relative mt-16 overflow-x-auto">
-            <table className="w-full min-w-[36rem] text-left">
-              <caption className="sr-only">Sea cucumber trade names in English and Chinese, by size</caption>
-              <thead>
-                <tr className="label border-b-2 border-ink text-slate">
-                  <th scope="col" className="py-3 pr-6 font-semibold">English name</th>
-                  <th scope="col" className="py-3 pr-6 font-semibold">中文名</th>
-                  <th scope="col" className="py-3 pr-6 font-semibold">Size</th>
-                  <th scope="col" className="py-3 text-right font-semibold">
-                    <span className="sr-only">Enquiry</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {collections.seaCucumber.map((p) => {
-                  const c = parseCucumber(p.name)
-                  return (
-                    <tr key={p.id} className="border-b rule">
-                      <td className="py-3.5 pr-6 text-[1.05rem] font-bold">{c.trade}</td>
-                      <td className="py-3.5 pr-6 text-[1.05rem]" lang="zh-Hans">
-                        {c.chinese}
-                      </td>
-                      <td className="py-3.5 pr-6 text-slate">{c.size}</td>
-                      <td className="py-3.5 text-right">
-                        <AddToEnquiry id={p.id} name={p.name} compact />
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-8 max-w-[80ch] text-[0.9rem] text-slate">
-            “Elephant / 象牙” is a sea cucumber trade name, not ivory. These are supplier trade names, not scientific
-            identifications; exact dimensions and pieces per kilogram are agreed per order. Lawful origin, stock and any
-            permits (including CITES where required) are verified before a sale is agreed.
-          </p>
-        </div>
-      </section>
-
-      <EnquiryBar />
+      <QuoteBar />
     </>
   )
 }
