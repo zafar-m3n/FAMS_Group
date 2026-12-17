@@ -2,6 +2,8 @@
 
 **Lojayn Global Seafood Trading** connects seafood suppliers and buyers around the world. Lojayn is the one trading partner both sides deal with: it manages the commercial relationship and agrees the terms of every transaction.
 
+Website: [lojaynglobal.com](https://lojaynglobal.com)
+
 The company is registered as FAMS GROUP OF INDUSTRIES PVT LTD (Malé, Maldives, registration no. C-0639/2016), with a background in seafood processing and export.
 
 ## What Lojayn does
@@ -28,6 +30,8 @@ npm run build
 ```
 
 Built with Vite, React and Tailwind CSS. Translations live in `src/i18n/`, company details in `src/data/company.js` and the catalogue in `src/data/`.
+
+The site email (info@lojaynglobal.com) and WhatsApp number are set once in `src/data/company.js`. Every link, quote request and supplier submission uses them.
 
 ## Contact
 
